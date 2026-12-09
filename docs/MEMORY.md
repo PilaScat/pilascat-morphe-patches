@@ -102,7 +102,10 @@ extends `android.app.Application`. It also adds `USE_BIOMETRIC` to the manifest,
 ## Gotchas
 
 - `release.yml` runs on every push to any branch. A `feat:` or `fix:` commit on `dev` makes a
-  pre-release; merging `dev` into `main` makes a stable release.
+  pre-release; merging `dev` into `main` makes a stable release. Until a stable 1.0.0 exists,
+  every pre-release is 1.0.0-dev.N, whatever the commit type.
+- The release notes turn a bare `#N` in a commit message into a link to an issue of this
+  repository, and add "closes #N". Another repository's issue or PR is written `owner/repo#N`.
 - `CHANGELOG.md`, `patches-list.json`, `patches-bundle.json` and `PATCHES.md` are written by the
   release workflow. Do not edit them by hand.
 - The root `gradle.properties` is listed in `.gitignore` but tracked, because the release bumps

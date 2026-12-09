@@ -1,18 +1,23 @@
-# 👋🧩 Morphe Patches template
+# PilaScat Patches
 
-Template repository for Morphe Patches.
+Morphe patches by PilaScat.
 
 ## ❓ About
 
-Patches for apps I like.
+**Disable Shorts scrolling** blocks swiping up or down between YouTube Shorts, everywhere in the
+app, including the Shorts tab. A Short still opens and plays in the Shorts player, with likes,
+comments and the rest of its overlay.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+The patch is the switch: include it when patching to block the swipe, leave it out to keep it.
+Use it together with the official [Morphe patches](https://github.com/MorpheApp/morphe-patches).
+
+How it works and how it is tested: [docs/MEMORY.md](docs/MEMORY.md).
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/PilaScat/pilascat-morphe-patches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=PilaScat/pilascat-morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -147,4 +152,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+PilaScat Patches are licensed under the [GNU General Public License v3.0](LICENSE)

@@ -11,7 +11,9 @@ A patch leaves the bundle when its PR is merged, and the bundle is archived when
   - Its *Disable horizontal swiping* (PR #5588) only removes horizontal carousels.
   - A third-party "Disable Shorts scroll" by Lynx6319 was deleted and stopped at YouTube 20.47.
 
-  It is proposed to MorpheApp/morphe-patches as a setting of *Hide Shorts components*.
+  It is proposed to MorpheApp/morphe-patches as a setting of *Hide Shorts components*. PR #6164 was
+  merged into `dev` on 2026-12-09, with a maintainer fix that hooks the touch handling of
+  `RecyclerView` instead of the layout manager.
 - **App lock** (X) is the NewX *App lock* of crimera/piko PR #2318.
 
 ## Disable Shorts scrolling
@@ -34,8 +36,10 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
   - The hook is at the start of the method. Morphe's internal `FixVerticalScrollPatch` overrides
     the `View.canScrollVertically` result of the same method to false. An override of
     `canScrollVertically` in `ReelRecyclerView` would therefore not work.
-- Shorts autoplay and other scrolls started by the app are not touch input. The patch does not
-  target them.
+- **Known limit: autoplay.** The smooth scroller moves 0 pixels when the layout manager cannot
+  scroll, so Shorts autoplay cannot go to the next Short. The merged Morphe version avoids this:
+  only `RecyclerView.onInterceptTouchEvent` and `onTouchEvent` see the pager as not scrollable,
+  so the `SwipeRefreshLayout` hook is not needed there.
 
 ## App lock
 

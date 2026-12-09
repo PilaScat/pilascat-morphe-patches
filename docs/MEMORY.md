@@ -12,8 +12,9 @@ A patch leaves the bundle when its PR is merged, and the bundle is archived when
   - A third-party "Disable Shorts scroll" by Lynx6319 was deleted and stopped at YouTube 20.47.
 
   It is proposed to MorpheApp/morphe-patches as a setting of *Hide Shorts components*. PR #6164 was
-  merged into `dev` on 2026-12-09, with a maintainer fix that hooks the touch handling of
-  `RecyclerView` instead of the layout manager.
+  merged into `dev` on 2026-12-09, with a maintainer fix that keeps Shorts autoplay working. The
+  merged version still lets pulling down on the first Short load new Shorts; blocking it is
+  proposed in a second PR.
 - **App lock** (X) is the NewX *App lock* of crimera/piko PR #2318.
 
 ## Disable Shorts scrolling
@@ -22,24 +23,23 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
 `reel_watch_refresher` of the `reel_watch_fragment` layout. Its layout manager is
 `ReelLinearLayoutManager`. These class names are not obfuscated.
 
-- **Swipe.** `ReelLinearLayoutManager` overrides `canScrollVertically()`, which is obfuscated: it
-  is the only `()Z` method of the class. For the vertical pager, YouTube returns a flag of its
-  pager touch listener, which is false while a touch is on an interactive part of a Short. The
-  patch makes the method return false. The pager then never scrolls with a finger, while its
-  touch listeners still get every event: tap, double tap to like and the other Shorts gestures
-  keep working.
-- **Pull to refresh.** With the pager not scrollable, `SwipeRefreshLayout` sees it as scrolled to
-  the top, so pulling down on any Short would load new Shorts. The patch makes the
+- **Swipe.** `RecyclerView.onInterceptTouchEvent` and `onTouchEvent` read `canScrollHorizontally()`
+  and `canScrollVertically()` of the layout manager before handling a touch. Right after the
+  vertical read, the patch sets the result to false when the view is a `ReelRecyclerView`. A finger
+  never scrolls the pager, while its touch listeners still get every event: tap, double tap to like
+  and the other Shorts gestures keep working. The hook is the one of Morphe PR #6164.
+- **Autoplay.** Scrolls started by the app, such as Shorts autoplay going to the next Short, ask
+  the layout manager, which is not changed. The first version made `canScrollVertically()` of
+  `ReelLinearLayoutManager` return false: the smooth scroller then moved 0 pixels and autoplay
+  stopped.
+- **Pull to refresh.** On the first Short, `SwipeRefreshLayout` sees the pager at the top, and
+  pulling down loads new Shorts. The patch makes the
   `canChildScrollUp` method of `SwipeRefreshLayout` (obfuscated, matched by its
   `ListView.canScrollList` and `View.canScrollVertically` calls) return true when the child is
   `ReelRecyclerView`.
   - The hook is at the start of the method. Morphe's internal `FixVerticalScrollPatch` overrides
     the `View.canScrollVertically` result of the same method to false. An override of
     `canScrollVertically` in `ReelRecyclerView` would therefore not work.
-- **Known limit: autoplay.** The smooth scroller moves 0 pixels when the layout manager cannot
-  scroll, so Shorts autoplay cannot go to the next Short. The merged Morphe version avoids this:
-  only `RecyclerView.onInterceptTouchEvent` and `onTouchEvent` see the pager as not scrollable,
-  so the `SwipeRefreshLayout` hook is not needed there.
 
 ## App lock
 
@@ -95,9 +95,10 @@ extends `android.app.Application`. It also adds `USE_BIOMETRIC` to the manifest,
   ```
 - Checks on the phone:
   1. Swiping up and down in the Shorts tab does not change the Short.
-  2. Pulling down to refresh does not change the Short.
-  3. Tap to pause, double tap to like, the comments panel and its list, and back still work.
-  4. The Home feed scrolls as before.
+  2. Pulling down on the first Short of the Shorts tab does not change the Short.
+  3. With Shorts autoplay on, a Short that ends moves to the next one.
+  4. Tap to pause, double tap to like, the comments panel and its list, and back still work.
+  5. The Home feed scrolls as before.
 
 ## Gotchas
 

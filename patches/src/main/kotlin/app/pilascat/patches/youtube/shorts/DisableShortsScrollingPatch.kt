@@ -1,8 +1,17 @@
+/*
+ * Copyright 2026 Morphe <https://github.com/MorpheApp/morphe-patches>
+ *
+ * See the included NOTICE file for GPLv3 §7 terms that apply to this code.
+ */
+
 package app.pilascat.patches.youtube.shorts
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.pilascat.patches.shared.Constants.COMPATIBILITY_YOUTUBE
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 @Suppress("unused")
 val disableShortsScrollingPatch = patch(
@@ -14,13 +23,30 @@ val disableShortsScrollingPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        ReelLayoutManagerCanScrollVerticallyFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """
-        )
+        arrayOf(
+            RecyclerViewOnInterceptTouchEventFingerprint,
+            RecyclerViewOnTouchEventFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.method.apply {
+                val recyclerViewRegister = getInstruction<TwoRegisterInstruction>(
+                    fingerprint.instructionMatches[LAYOUT_MANAGER_FIELD_MATCH].index
+                ).registerB
+                val moveResultIndex = fingerprint.instructionMatches[CAN_SCROLL_VERTICALLY_RESULT_MATCH].index
+                val canScrollVerticallyRegister =
+                    getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        instance-of t0, v$recyclerViewRegister, $REEL_RECYCLER_VIEW_CLASS
+                        if-eqz t0, :not_shorts_pager
+                        const/16 v$canScrollVerticallyRegister, 0x0
+                        :not_shorts_pager
+                        nop
+                    """
+                )
+            }
+        }
 
         SwipeRefreshLayoutCanChildScrollUpFingerprint.let {
             val targetField = it.instructionMatches.first().fieldReference

@@ -66,6 +66,9 @@ extends `android.app.Application`. It also adds `USE_BIOMETRIC` to the manifest,
   to the Morphe settings screen without bundling all of Morphe.
 - Targets are only the YouTube versions tested on a phone: 21.35.448, the latest stable target of
   Morphe, and 21.47.483 as experimental.
+- X targets are 12.48.1-prod.01, the newest version of Piko 3.12.0, and 12.43.0-prod.01, tested
+  on a phone. 12.48.1 passes `--validate` with all the default Piko patches; Piko's own target
+  declares minSdk 29 for an APK that needs 32, an error that comes from Piko.
 
 ## Build
 

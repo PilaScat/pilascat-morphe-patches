@@ -5,8 +5,8 @@ Morphe patches by PilaScat.
 ## ❓ About
 
 **Disable Shorts scrolling** blocks swiping up or down between YouTube Shorts, everywhere in the
-app, including the Shorts tab. A Short still opens and plays in the Shorts player, with likes,
-comments and the rest of its overlay.
+app, including the Shorts tab, and pulling down to refresh them. A Short still opens and plays in
+the Shorts player, with likes, comments and the rest of its overlay.
 
 The patch is the switch: include it when patching to block the swipe, leave it out to keep it.
 Use it together with the official [Morphe patches](https://github.com/MorpheApp/morphe-patches).

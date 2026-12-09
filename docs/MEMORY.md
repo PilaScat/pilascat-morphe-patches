@@ -12,6 +12,29 @@ Nothing equivalent existed as of 2026-12-09:
 The same change is proposed upstream to MorpheApp/morphe-patches as a setting. When the PR is
 merged, this bundle is archived.
 
+## How the patch works
+
+The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefreshLayout`
+`reel_watch_refresher` of the `reel_watch_fragment` layout. Its layout manager is
+`ReelLinearLayoutManager`. These class names are not obfuscated.
+
+- **Swipe.** `ReelLinearLayoutManager` overrides `canScrollVertically()`, which is obfuscated: it
+  is the only `()Z` method of the class. For the vertical pager, YouTube returns a flag of its
+  pager touch listener, which is false while a touch is on an interactive part of a Short. The
+  patch makes the method return false. The pager then never scrolls with a finger, while its
+  touch listeners still get every event: tap, double tap to like and the other Shorts gestures
+  keep working.
+- **Pull to refresh.** With the pager not scrollable, `SwipeRefreshLayout` sees it as scrolled to
+  the top, so pulling down on any Short would load new Shorts. The patch makes the
+  `canChildScrollUp` method of `SwipeRefreshLayout` (obfuscated, matched by its
+  `ListView.canScrollList` and `View.canScrollVertically` calls) return true when the child is
+  `ReelRecyclerView`.
+  - The hook is at the start of the method. Morphe's internal `FixVerticalScrollPatch` overrides
+    the `View.canScrollVertically` result of the same method to false. An override of
+    `canScrollVertically` in `ReelRecyclerView` would therefore not work.
+- Shorts autoplay and other scrolls started by the app are not touch input. The patch does not
+  target them.
+
 ## Decisions
 
 - The hook blocks the touch input of the vertical Shorts pager, not the Shorts data. Emptying the
@@ -36,6 +59,19 @@ merged, this bundle is archived.
   exactly one method.
 - Install the test build as a clone with the *Clone app* patch and its own package name, so it
   does not replace the daily Morphe YouTube.
+- In the Morphe Desktop CLI, `-O` and `-e` belong to the `-p` before them, with `-O` written before
+  its `-e`. A patch named after the wrong bundle is ignored without an error:
+  ```
+  java -jar morphe-desktop-<version>-all.jar patch \
+    -p patches-<official>.mpp -O packageName=app.morphe.android.youtube.test -e "Clone app" \
+    -p patches/build/libs/patches-<version>.mpp \
+    --validate -o youtube-test.apk youtube.apk
+  ```
+- Checks on the phone:
+  1. Swiping up and down in the Shorts tab does not change the Short.
+  2. Pulling down to refresh does not change the Short.
+  3. Tap to pause, double tap to like, the comments panel and its list, and back still work.
+  4. The Home feed scrolls as before.
 
 ## Gotchas
 

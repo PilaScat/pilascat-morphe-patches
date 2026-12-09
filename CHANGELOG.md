@@ -1,3 +1,10 @@
+## [1.0.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* **X - App lock:** Support X 12.48.1-prod.01 ([c41e164](https://github.com/PilaScat/pilascat-morphe-patches/commit/c41e1642dc27cc8f307500845d34c3ded1a357da))
+* **X:** Add "App lock" patch ([8e283da](https://github.com/PilaScat/pilascat-morphe-patches/commit/8e283da83f145326060d1ab0d319df73f0ac74fa)), closes [#2318](https://github.com/PilaScat/pilascat-morphe-patches/issues/2318)
+
 ## 1.0.0-dev.1 (2026-12-09)
 
 ### ✨ New Features

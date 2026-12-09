@@ -2,17 +2,19 @@
 
 ## Why this bundle exists
 
-The bundle has one patch, **Disable Shorts scrolling**, which blocks swiping between YouTube Shorts.
-Nothing equivalent existed as of 2026-12-09:
+The bundle holds patches proposed upstream, so they can be used before the upstream PR is merged.
+A patch leaves the bundle when its PR is merged, and the bundle is archived when none is left.
 
-- Official Morphe has *Open Shorts in regular player*, which skips the Shorts tab.
-- Its *Disable horizontal swiping* (PR #5588) only removes horizontal carousels.
-- A third-party "Disable Shorts scroll" by Lynx6319 was deleted and stopped at YouTube 20.47.
+- **Disable Shorts scrolling** (YouTube) blocks swiping between Shorts. Nothing equivalent existed
+  as of 2026-12-09:
+  - Official Morphe has *Open Shorts in regular player*, which skips the Shorts tab.
+  - Its *Disable horizontal swiping* (PR #5588) only removes horizontal carousels.
+  - A third-party "Disable Shorts scroll" by Lynx6319 was deleted and stopped at YouTube 20.47.
 
-The same change is proposed upstream to MorpheApp/morphe-patches as a setting. When the PR is
-merged, this bundle is archived.
+  It is proposed to MorpheApp/morphe-patches as a setting of *Hide Shorts components*.
+- **App lock** (X) is the NewX *App lock* of crimera/piko PR #2318.
 
-## How the patch works
+## Disable Shorts scrolling
 
 The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefreshLayout`
 `reel_watch_refresher` of the `reel_watch_fragment` layout. Its layout manager is
@@ -35,6 +37,22 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
 - Shorts autoplay and other scrolls started by the app are not touch input. The patch does not
   target them.
 
+## App lock
+
+`extensions/extension/.../x/AppLock.java` is the extension of piko PR #2318, with these changes:
+
+- It reads no Piko settings: the patch is the switch.
+- The delay before locking again comes from the `timeoutMinutes` patch option. The patch replaces
+  the body of `AppLock.timeoutMinutes()` with that constant.
+- Texts are constants in English, or Italian when the device language is Italian.
+- It logs with `android.util.Log` and shows its toast with `Toast`.
+- Tags start with `pilascat_`, so the Piko version can run beside it without sharing a cover.
+
+The patch calls `AppLock.install(Application)` right after `super.onCreate()` of the class that
+extends `android.app.Application`. It also adds `USE_BIOMETRIC` to the manifest, because
+`BiometricPrompt` throws without it. The code is GPLv3 with the Piko and Hushfeed attribution of
+[NOTICE](../NOTICE).
+
 ## Decisions
 
 - The hook blocks the touch input of the vertical Shorts pager, not the Shorts data. Emptying the
@@ -48,6 +66,7 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
 ## Build
 
 - JDK 17 or newer.
+- The Android SDK with the `platforms/android-37.0` package, in `ANDROID_HOME`, for the extension.
 - GitHub Packages needs a token with `read:packages`, in `GITHUB_ACTOR` and `GITHUB_TOKEN`:
   `GITHUB_ACTOR=PilaScat GITHUB_TOKEN=$(gh auth token) ./gradlew buildAndroid`
 - The output is `patches/build/libs/patches-<version>.mpp`.
@@ -81,3 +100,5 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
   release workflow. Do not edit them by hand.
 - The root `gradle.properties` is listed in `.gitignore` but tracked, because the release bumps
   its `version`. A new copy needs `git add -f`.
+- `gradlew` must stay executable in git (mode 100755). A copy added from Windows loses the bit,
+  and the release fails with `spawn ./gradlew EACCES`.

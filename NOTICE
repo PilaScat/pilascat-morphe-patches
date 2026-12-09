@@ -19,3 +19,32 @@ provided that such references:
 - Are accurate, factual, and non-misleading;
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
+
+
+Piko NOTICE
+
+https://github.com/crimera/piko
+
+=============
+
+7b. Attribution Requirement
+---------------------------
+
+This NOTICE file must be preserved and retained in all distributions
+of the Source Code and any Derivative Works.
+
+
+Hushfeed NOTICE
+
+https://github.com/SysAdminDoc/hushfeed
+
+=============
+
+Copyright 2026 Hushfeed contributors
+
+The NewX "App lock" patch is derived from Hushfeed, licensed under the GNU
+General Public License v3.0, and was modified for Piko in November 2026.
+
+The X "App lock" patch of PilaScat Patches is derived from the Piko patch,
+and was modified for PilaScat Patches in December 2026: it reads no Piko
+settings, takes its delay from a patch option and has its own texts.

@@ -4,14 +4,15 @@ Morphe patches by PilaScat.
 
 ## ❓ About
 
-**Disable Shorts scrolling** blocks swiping up or down between YouTube Shorts, everywhere in the
-app, including the Shorts tab, and pulling down to refresh them. A Short still opens and plays in
-the Shorts player, with likes, comments and the rest of its overlay.
+| App | Patch | What it does | Use it with |
+|---|---|---|---|
+| YouTube | **Disable Shorts scrolling** | Blocks swiping up or down between Shorts, everywhere including the Shorts tab, and pulling down to refresh them. A Short still plays in the Shorts player, with likes and comments. | [Morphe patches](https://github.com/MorpheApp/morphe-patches) |
+| X | **App lock** | Asks for the fingerprint, face or screen lock when the app opens and when it returns after the delay chosen in the patch options. The preview in recent apps stays blank. | [Piko](https://github.com/crimera/piko) |
 
-The patch is the switch: include it when patching to block the swipe, leave it out to keep it.
-Use it together with the official [Morphe patches](https://github.com/MorpheApp/morphe-patches).
+Each patch is its own switch: include it when patching to turn it on, leave it out to keep the app
+as it is. There is no setting inside the app.
 
-How it works and how it is tested: [docs/MEMORY.md](docs/MEMORY.md).
+How the patches work and how they are tested: [docs/MEMORY.md](docs/MEMORY.md).
 
 ### How to use these patches
 

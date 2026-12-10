@@ -3,5 +3,9 @@ extension {
 }
 
 android {
-    namespace = "app.template.extension"
+    namespace = "app.pilascat.extension"
+}
+
+dependencies {
+    implementation(libs.annotation)
 }

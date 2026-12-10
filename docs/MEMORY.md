@@ -52,10 +52,14 @@ The Shorts pager is `ReelRecyclerView` (`reel_recycler`), inside the `SwipeRefre
 - It logs with `android.util.Log` and shows its toast with `Toast`.
 - Tags start with `pilascat_`, so the Piko version can run beside it without sharing a cover.
 
-The patch calls `AppLock.install(Application)` right after `super.onCreate()` of the class that
-extends `android.app.Application`. It also adds `USE_BIOMETRIC` to the manifest, because
-`BiometricPrompt` throws without it. The code is GPLv3 with the Piko and Hushfeed attribution of
-[NOTICE](../NOTICE).
+The patch calls `AppLock.install(Application)` at the start of `onCreate()` of the class that
+extends `android.app.Application` (`com.x.android.XApplication`), where Piko runs its own setup.
+The base context is already attached there. X 12.48.1 calls `super.onCreate()` in three
+branches, and the first is for isolated processes: a call placed after the first
+`super.onCreate()` never ran in the app's main process.
+
+The patch also adds `USE_BIOMETRIC` to the manifest, because `BiometricPrompt` throws without it.
+The code is GPLv3 with the Piko and Hushfeed attribution of [NOTICE](../NOTICE).
 
 ## Decisions
 

@@ -1,3 +1,9 @@
+## [1.0.1-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.0.0...v1.0.1-dev.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **X - App lock:** App lock does not ask to unlock on X 12.48.1 ([a9cefdb](https://github.com/PilaScat/pilascat-morphe-patches/commit/a9cefdb3f830c1a26d9155bc8a825d168e650e00))
+
 ## 1.0.0 (2026-12-10)
 
 ### ✨ New Features

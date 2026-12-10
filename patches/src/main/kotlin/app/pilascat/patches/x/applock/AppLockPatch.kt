@@ -9,12 +9,10 @@ package app.pilascat.patches.x.applock
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.pilascat.patches.shared.Constants.COMPATIBILITY_X
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val USE_BIOMETRIC = "android.permission.USE_BIOMETRIC"
 
@@ -61,16 +59,10 @@ val appLockPatch = patch(
     )
 
     execute {
-        ApplicationOnCreateFingerprint.let {
-            val superCallIndex = it.instructionMatches.first().index
-            val applicationRegister =
-                it.method.getInstruction<FiveRegisterInstruction>(superCallIndex).registerC
-
-            it.method.addInstruction(
-                superCallIndex + 1,
-                "invoke-static { v$applicationRegister }, $APP_LOCK_CLASS->install(Landroid/app/Application;)V"
-            )
-        }
+        ApplicationOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $APP_LOCK_CLASS->install(Landroid/app/Application;)V"
+        )
 
         AppLockTimeoutMinutesFingerprint.method.addInstructions(
             0,

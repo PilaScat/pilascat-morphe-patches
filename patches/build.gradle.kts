@@ -15,7 +15,7 @@ group = "app.pilascat"
 patches {
     about {
         name = "PilaScat Patches"
-        description = "Disables swiping between YouTube Shorts"
+        description = "Patches proposed upstream, to use before they are merged"
         source = "git@github.com:PilaScat/pilascat-morphe-patches.git"
         author = "PilaScat"
         contact = "https://github.com/PilaScat/pilascat-morphe-patches/issues"

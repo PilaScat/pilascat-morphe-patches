@@ -6,7 +6,6 @@ Morphe patches by PilaScat.
 
 | App | Patch | What it does | Use it with |
 |---|---|---|---|
-| YouTube | **Disable Shorts scrolling** | Blocks swiping up or down between Shorts, everywhere including the Shorts tab, and pulling down to refresh them. A Short still plays in the Shorts player, with likes and comments. | [Morphe patches](https://github.com/MorpheApp/morphe-patches) |
 | X | **App lock** | Asks for the fingerprint, face or screen lock when the app opens and when it returns after the delay chosen in the patch options. The preview in recent apps stays blank. | [Piko](https://github.com/crimera/piko) |
 
 Each patch is its own switch: include it when patching to turn it on, leave it out to keep the app

@@ -1,6 +1,6 @@
 # PilaScat Patches
 
-Morphe patches by PilaScat.
+Morphe patches proposed upstream, to use before they are merged.
 
 ## ❓ About
 

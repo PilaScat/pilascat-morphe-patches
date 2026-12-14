@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-14)
+
+### ✨ New Features
+
+* **YouTube - Disable Shorts scrolling:** Remove the patch, now in Morphe 2.6.0 ([fff4ad8](https://github.com/PilaScat/pilascat-morphe-patches/commit/fff4ad8bb2d75dc75d60dfece9b57d856219c462)), closes [MorpheApp/morphe-patches#6164](https://github.com/MorpheApp/morphe-patches/issues/6164) [MorpheApp/morphe-patches#6171](https://github.com/MorpheApp/morphe-patches/issues/6171)
+
 ## [1.1.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.0.1...v1.1.0-dev.1) (2026-12-14)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`dev`) · **11 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **8 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -13,36 +13,6 @@
 | **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
 | **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |
-
----
-
-## Reuters (com.thomsonreuters.reuters)
-
-**Supported versions:** `8.2.1`
-
-| Patch | Details |
-|---|---|
-| **Unlock paywall** | Rewrites the paywall score sent to the native UI to 0, so no paywall is shown on top of articles. |
-
----
-
-## The New York Times (com.nytimes.android)
-
-**Supported versions:** `12.5.0`
-
-| Patch | Details |
-|---|---|
-| **Unlock all content** | Forces the metering service to always report full access to every article. |
-
----
-
-## The Wall Street Journal (wsj.reader_sp)
-
-**Supported versions:** `15.15.0.46456`
-
-| Patch | Details |
-|---|---|
-| **Unlock entitlements** | Grants every entitlement check so all subscriber content is accessible. |
 
 ---
 

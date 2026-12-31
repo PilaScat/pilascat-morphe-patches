@@ -2,6 +2,7 @@ package app.pilascat.patches.x.meteo3b
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.patch
 import app.pilascat.patches.shared.Constants.COMPATIBILITY_METEO3B
@@ -51,6 +52,17 @@ internal object IubendaRefreshFingerprint : Fingerprint(
     name = "f",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;")
+)
+
+// Persists TCF2 consent flags to SharedPreferences. Inside the ALL_PURPOSES
+// loop it calls f.c() (the iubenda SDK holder) and ym.a.e(I) on it — null
+// when SDK setup (f.d) is disabled, which crashes the app right after
+// onboarding.
+internal object IubendaWriteLocalStorageFingerprint : Fingerprint(
+    definingClass = "Lcom/Meteosolutions/Meteo3b/manager/IubendaManager;",
+    name = "writeLocalStorage",
+    returnType = "V",
+    parameters = emptyList()
 )
 
 // Sentry crash/telemetry auto-init provider.
@@ -147,6 +159,23 @@ val meteo3bConsentPatch = patch(
             IubendaRefreshFingerprint
         )) {
             fingerprint.method.addInstructions(0, "return-void")
+        }
+
+        // writeLocalStorage() dereferences the SDK holder from f.c() inside
+        // the ALL_PURPOSES loop; with f.d no-op'd the holder is null and the
+        // app crashes with NPE when onboarding finishes. Instruction layout
+        // inside the loop:
+        //   29: invoke-static {}, Lcom/iubenda/iab/f;->c()Lym/a;
+        //   30: move-result-object v5
+        //   31: invoke-virtual {v5, v4}, Lym/a;->e(I)Z
+        //   32: move-result v5
+        // Replace the SDK lookup with a hard-coded "consent accepted" and
+        // neutralize the three dependent instructions with nops.
+        IubendaWriteLocalStorageFingerprint.method.let { m ->
+            m.replaceInstruction(29, "const/4 v5, 0x1")
+            m.replaceInstruction(30, "nop")
+            m.replaceInstruction(31, "nop")
+            m.replaceInstruction(32, "nop")
         }
     }
 }

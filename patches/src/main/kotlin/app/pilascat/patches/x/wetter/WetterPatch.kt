@@ -362,10 +362,10 @@ val wetterBlockTrackingPatch = patch(
         FirebaseInitProviderFingerprint.method.replaceInstructions(
             0,
             """
-                invoke-virtual { p0 }, Lcom/google/firebase/provider/FirebaseInitProvider;->getContext()Landroid/content/ContentResolver;
+                check-cast p0, Landroid/content/ContentProvider;
+                invoke-virtual { p0 }, Landroid/content/ContentProvider;->getContext()Landroid/content/Context;
                 move-result-object v0
-                check-cast v0, Landroid/content/Context;
-                invoke-static { v0 }, Lcom/google/firebase/FirebaseApp;->initializeApp(Landroid/content/Context;)Lcom/google/firebase/FirebaseApp;
+                invoke-static { v0 }, Lwv4;->g(Landroid/content/Context;)V
                 const/4 v1, 0x1
                 return v1
             """

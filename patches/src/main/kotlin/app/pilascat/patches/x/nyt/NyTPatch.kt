@@ -179,7 +179,8 @@ internal object AppsFlyerOnPauseFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;")
 )
 
-// comScore native bridge: every notify* pushes an event to comScore servers.
+// comScore: the *Native methods are JNI (no Dalvik code), so we no-op their
+// public Java wrappers instead — every wrapper forwards to the native bridge.
 internal object ComscoreStartFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
     name = "start",
@@ -189,42 +190,56 @@ internal object ComscoreStartFingerprint : Fingerprint(
 
 internal object ComscoreEnterForegroundFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyEnterForegroundNative",
+    name = "notifyEnterForeground",
     returnType = "V",
     parameters = emptyList()
 )
 
 internal object ComscoreExitForegroundFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyExitForegroundNative",
+    name = "notifyExitForeground",
     returnType = "V",
     parameters = emptyList()
 )
 
 internal object ComscoreViewEventFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyViewEventNative",
+    name = "notifyViewEvent",
     returnType = "V",
     parameters = listOf("Ljava/util/Map;")
+)
+
+internal object ComscoreViewEventInfoFingerprint : Fingerprint(
+    definingClass = "Lcom/comscore/Analytics;",
+    name = "notifyViewEvent",
+    returnType = "V",
+    parameters = listOf("Lcom/comscore/EventInfo;")
 )
 
 internal object ComscoreHiddenEventFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyHiddenEventNative",
+    name = "notifyHiddenEvent",
     returnType = "V",
     parameters = listOf("Ljava/util/Map;")
 )
 
+internal object ComscoreHiddenEventInfoFingerprint : Fingerprint(
+    definingClass = "Lcom/comscore/Analytics;",
+    name = "notifyHiddenEvent",
+    returnType = "V",
+    parameters = listOf("Lcom/comscore/EventInfo;")
+)
+
 internal object ComscoreUxActiveFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyUxActiveNative",
+    name = "notifyUxActive",
     returnType = "V",
     parameters = emptyList()
 )
 
 internal object ComscoreUxInactiveFingerprint : Fingerprint(
     definingClass = "Lcom/comscore/Analytics;",
-    name = "notifyUxInactiveNative",
+    name = "notifyUxInactive",
     returnType = "V",
     parameters = emptyList()
 )
@@ -321,7 +336,9 @@ val nytBlockTrackingPatch = patch(
             ComscoreEnterForegroundFingerprint,
             ComscoreExitForegroundFingerprint,
             ComscoreViewEventFingerprint,
+            ComscoreViewEventInfoFingerprint,
             ComscoreHiddenEventFingerprint,
+            ComscoreHiddenEventInfoFingerprint,
             ComscoreUxActiveFingerprint,
             ComscoreUxInactiveFingerprint
         )) {

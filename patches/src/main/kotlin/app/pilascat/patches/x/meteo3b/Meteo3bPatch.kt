@@ -138,11 +138,12 @@ val meteo3bConsentPatch = patch(
             """
         )
 
-        // Also kill SDK setup/fetch so no consent config is downloaded or
+        // Also kill SDK setup/refresh so no consent config is downloaded or
         // stored — the popup removal alone would still allow collection.
+        // NOTE: IubendaFetchFingerprint (f->e) must NOT be killed here: it
+        // lazily creates the SDK instance and the app NPEs without it.
         for (fingerprint in listOf(
             IubendaSetupFingerprint,
-            IubendaFetchFingerprint,
             IubendaRefreshFingerprint
         )) {
             fingerprint.method.addInstructions(0, "return-void")

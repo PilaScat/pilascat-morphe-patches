@@ -332,6 +332,9 @@ val wetterRemoveAdsPatch = patch(
 val wetterBlockTrackingPatch = patch(
     name = "Block data collection",
     description = "Stops AppsFlyer from starting or uploading events/sessions/locations " +
+        // FirebaseInitProvider returns true (reports success) without doing any
+        // work: no network data is sent, but FirebaseApp stays uninitialized and
+        // the SDK falls back to manual init instead of crashing.
         "and disables Firebase auto-initialization, so no analytics data leaves the device.",
     default = true
 ) {
@@ -351,11 +354,14 @@ val wetterBlockTrackingPatch = patch(
             fingerprint.method.addInstructions(0, "return-void")
         }
 
-        // Firebase initialization provider never runs.
+        // Firebase initialization provider never runs. Must return TRUE:
+        // ContentProvider contract — a false result aborts provider install and
+        // leaves FirebaseApp uninitialized, crashing the app on getInstance().
+        // Returning true with a no-op body blocks all Firebase work anyway.
         FirebaseInitProviderFingerprint.method.replaceInstructions(
             0,
             """
-                const/4 v0, 0x0
+                const/4 v0, 0x1
                 return v0
             """
         )

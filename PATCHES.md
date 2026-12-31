@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`dev`) · **8 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.1** (`dev`) · **10 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **Block data collection** | Disables Sentry crash/telemetry upload and Firebase auto-initialization so no diagnostic or analytics data leaves the device. |
 | **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
 | **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |
@@ -22,6 +23,7 @@
 
 | Patch | Details |
 |---|---|
+| **Block data collection** | Stops AppsFlyer from starting or uploading events/sessions/locations and disables Firebase auto-initialization, so no analytics data leaves the device. |
 | **Bypass consent manager** | Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown. |
 | **Force dark theme** | Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting. |
 | **Remove ads** | Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate. |

@@ -20,6 +20,13 @@ Morphe patches by PilaScat.
 | The New York Times | **Remove ads** | Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider. | [Morphe](https://morphe.software) |
 | The New York Times | **Block data collection** | No-ops AppsFlyer and comScore tracking (events, sessions, locations, lifecycle) and disables Firebase auto-initialization, so no analytics data leaves the device. | [Morphe](https://morphe.software) |
 | The New York Times | **Skip onboarding & offers** | Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them. | [Morphe](https://morphe.software) |
+| Wall Street Journal | **Unlock premium** | Forces every local entitlement and access check to succeed and the server paywall verdict to 'granted', unlocking the full paywall and subscriber-only articles. | [Morphe](https://morphe.software) |
+| Wall Street Journal | **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown and the consent message is never fetched. | [Morphe](https://morphe.software) |
+| Wall Street Journal | **Remove ads** | Disables Google Mobile Ads initialization and the Amazon AAX bidder bootstrap, so no ad is ever requested or rendered. | [Morphe](https://morphe.software) |
+| Wall Street Journal | **Block data collection** | No-ops Adobe Experience Cloud tracking, stops the AppsFlyer referrer collector and disables Firebase auto-initialization, so no analytics data leaves the device. | [Morphe](https://morphe.software) |
+| Reuters | **Unlock premium** | Forces the Sophi paywall decision to 'never show a wall', unlocking the paywall, regwall and metered articles. | [Morphe](https://morphe.software) |
+| Reuters | **Bypass consent manager** | Neutralizes the OneTrust SDK: banner, preference center and consent UI are never shown. | [Morphe](https://morphe.software) |
+| Reuters | **Block data collection** | Disables the Braze SDK at configuration time, so no Braze events or sessions are ever sent. | [Morphe](https://morphe.software) |
 | X | **App lock** | Asks for the fingerprint, face or screen lock when the app opens and when it returns after the delay chosen in the patch options. The preview in recent apps stays blank. | [Piko](https://github.com/crimera/piko) |
 
 Each patch is its own switch: include it when patching to turn it on, leave it out to keep the app
@@ -38,14 +45,16 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.5.0](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.5.0](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**22 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**3B Meteo**](PATCHES.md#3b-meteo-commeteosolutionsmeteo3b) | 4 | `4.9.24` | [`com.Meteosolutions.Meteo3b`](https://play.google.com/store/apps/details?id=com.Meteosolutions.Meteo3b) |
-| 2 | [**The New York Times**](PATCHES.md#the-new-york-times-comnytimesandroid) | 5 | `12.5.0` | [`com.nytimes.android`](https://play.google.com/store/apps/details?id=com.nytimes.android) |
-| 3 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 5 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
-| 4 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.48.1-prod.01`, `12.43.0-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
+| 2 | [**Reuters**](PATCHES.md#reuters-comthomsonreutersreuters) | 3 | `8.2.1` | [`com.thomsonreuters.reuters`](https://play.google.com/store/apps/details?id=com.thomsonreuters.reuters) |
+| 3 | [**The New York Times**](PATCHES.md#the-new-york-times-comnytimesandroid) | 5 | `12.5.0` | [`com.nytimes.android`](https://play.google.com/store/apps/details?id=com.nytimes.android) |
+| 4 | [**Wall Street Journal**](PATCHES.md#wall-street-journal-wsjreader_sp) | 4 | `15.15.0.46456` | [`wsj.reader_sp`](https://play.google.com/store/apps/details?id=wsj.reader_sp) |
+| 5 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 5 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
+| 6 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.48.1-prod.01`, `12.43.0-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

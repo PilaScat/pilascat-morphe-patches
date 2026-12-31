@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **15 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0** (`main`) · **22 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -17,6 +17,18 @@
 
 ---
 
+## Reuters (com.thomsonreuters.reuters)
+
+**Supported versions:** `8.2.1`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Disables the Braze SDK at configuration time, so no Braze events or sessions are ever sent. |
+| **Bypass consent manager** | Neutralizes the OneTrust SDK: banner, preference center and consent UI are never shown. |
+| **Unlock premium** | Forces the Sophi paywall decision to 'never show a wall', unlocking the paywall, regwall and metered articles. |
+
+---
+
 ## The New York Times (com.nytimes.android)
 
 **Supported versions:** `12.5.0`
@@ -28,6 +40,19 @@
 | **Remove ads** | Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider. |
 | **Skip onboarding &amp; offers** | Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them. |
 | **Unlock premium** | Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features. |
+
+---
+
+## Wall Street Journal (wsj.reader_sp)
+
+**Supported versions:** `15.15.0.46456`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | No-ops Adobe Experience Cloud tracking, stops the AppsFlyer referrer collector and disables Firebase auto-initialization, so no analytics data leaves the device. |
+| **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown and the consent message is never fetched. |
+| **Remove ads** | Disables Google Mobile Ads initialization and the Amazon AAX bidder bootstrap, so no ad is ever requested or rendered. |
+| **Unlock premium** | Forces every local entitlement and access check to succeed and the server paywall verdict to 'granted', unlocking the full paywall and subscriber-only articles. |
 
 ---
 

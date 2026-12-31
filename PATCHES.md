@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **7 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0-dev.1** (`dev`) · **11 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -10,17 +10,9 @@
 
 | Patch | Details |
 |---|---|
+| **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
+| **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |
-
----
-
-## Prezzi Benzina (org.vernazza.androidfuel)
-
-**Supported versions:** `3.26.10.16`
-
-| Patch | Details |
-|---|---|
-| **Unlock premium** | Enables the premium entitlement: advanced station data, history and filters. |
 
 ---
 
@@ -60,7 +52,10 @@
 
 | Patch | Details |
 |---|---|
-| **Unlock subscription** | Forces the local purchase check to always succeed, unlocking premium radar and other subscriber features. |
+| **Bypass consent manager** | Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown. |
+| **Force dark theme** | Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting. |
+| **Remove ads** | Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate. |
+| **Unlock subscription** | Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features. |
 
 ---
 

@@ -397,8 +397,10 @@ val nytSkipOnboardingPatch = patch(
     compatibleWith(COMPATIBILITY_NYT)
 
     execute {
+        // super.onCreate must run, otherwise Android throws SuperNotCalledException.
         val finishAndReturn =
             """
+                invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
                 invoke-virtual {p0}, Landroid/app/Activity;->finish()V
                 return-void
             """

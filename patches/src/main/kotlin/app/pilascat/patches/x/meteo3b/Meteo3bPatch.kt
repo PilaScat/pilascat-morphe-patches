@@ -73,13 +73,6 @@ internal object SentryInitProviderFingerprint : Fingerprint(
     parameters = emptyList()
 )
 
-internal object FirebaseInitProviderFingerprint : Fingerprint(
-    definingClass = "Lcom/google/firebase/provider/FirebaseInitProvider;",
-    name = "onCreate",
-    returnType = "Z",
-    parameters = emptyList()
-)
-
 internal object MobileAdsInitProviderFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/gms/ads/MobileAdsInitProvider;",
     name = "onCreate",
@@ -183,24 +176,27 @@ val meteo3bConsentPatch = patch(
 @Suppress("unused")
 val meteo3bBlockTrackingPatch = patch(
     name = "Block data collection",
-    description = "Disables Sentry crash/telemetry upload and Firebase auto-initialization " +
-        "so no diagnostic or analytics data leaves the device.",
+    description = "Disables Sentry crash/telemetry upload so no diagnostic data leaves the device.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_METEO3B)
 
     execute {
-        for (fingerprint in listOf(
-            SentryInitProviderFingerprint,
-            FirebaseInitProviderFingerprint
-        )) {
-            fingerprint.method.replaceInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """
-            )
-        }
+        SentryInitProviderFingerprint.method.replaceInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+        // NOTE: FirebaseInitProvider.onCreate must NOT be no-op'd here.
+        // Skipping the early provider init makes the app initialize Firebase
+        // lazily inside App.onCreate while a background HTTP response is
+        // already in flight; Firebase Perf then deadlocks (main thread holds
+        // the FirebaseApp lock waiting for SessionManager.<clinit> while the
+        // network thread waits for the same lock inside <clinit>), and the
+        // app ANRs at startup. The app re-initializes Firebase on its own
+        // right after "Device unlocked" anyway, so the provider no-op added
+        // no real collection-blocking value.
     }
 }

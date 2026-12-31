@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patches": [
     {
       "name": "App lock",
@@ -52,6 +52,296 @@
           }
         }
       ]
+    },
+    {
+      "name": "Unlock all content",
+      "description": "Forces the metering service to always report full access to every article.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock entitlements",
+      "description": "Grants every entitlement check so all subscriber content is accessible.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "wsj.reader_sp",
+          "name": "The Wall Street Journal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#005387",
+          "signatures": [
+            "23bb0cd3b5fbc3fdd4f869b2c423ef79ea25ff7c54b06ea29ccd49472f66451f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "15.15.0.46456",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock paywall",
+      "description": "Rewrites the paywall score sent to the native UI to 0, so no paywall is shown on top of articles.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.thomsonreuters.reuters",
+          "name": "Reuters",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF8000",
+          "signatures": [
+            "ea8ac7f9f238ad63dc9e3dbb291667ca97405a9b1ba908ae0bad7d703dfe7601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Reports the user as premium so premium maps, radar and features are enabled.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ad banners",
+      "description": "Stops the in-app banner/promo slot from loading or adding any ad view.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable consent popup",
+      "description": "Never launches the iubenda consent notice/popup activity.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock subscription",
+      "description": "Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass consent manager",
+      "description": "Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Force dark theme",
+      "description": "Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     }
   ]
 }

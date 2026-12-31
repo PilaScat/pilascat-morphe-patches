@@ -1,3 +1,10 @@
+## [1.5.0-dev.3](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* call super.onCreate before finish in NYT onboarding skip ([b1c5a2b](https://github.com/PilaScat/pilascat-morphe-patches/commit/b1c5a2b086f7d6ed46ee229c0d439874814428cb))
+* keep FirebaseApp initialized in Wetter FirebaseInitProvider ([fa7c2ed](https://github.com/PilaScat/pilascat-morphe-patches/commit/fa7c2ed3baf103e3395567286d12fcab954c9f08))
+
 ## [1.5.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes

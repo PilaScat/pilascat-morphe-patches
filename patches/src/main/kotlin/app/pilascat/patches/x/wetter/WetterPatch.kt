@@ -354,15 +354,20 @@ val wetterBlockTrackingPatch = patch(
             fingerprint.method.addInstructions(0, "return-void")
         }
 
-        // Firebase initialization provider never runs. Must return TRUE:
-        // ContentProvider contract — a false result aborts provider install and
-        // leaves FirebaseApp uninitialized, crashing the app on getInstance().
-        // Returning true with a no-op body blocks all Firebase work anyway.
+        // Firebase initialization provider: keep FirebaseApp initialized (the app
+        // calls FirebaseApp.getInstance() and crashes without it) but skip all
+        // the rest of the provider work — no analytics lifecycle callbacks are
+        // registered, so no automatic events are collected or uploaded.
+        // Must return TRUE: a false result aborts provider install.
         FirebaseInitProviderFingerprint.method.replaceInstructions(
             0,
             """
-                const/4 v0, 0x1
-                return v0
+                invoke-virtual { p0 }, Lcom/google/firebase/provider/FirebaseInitProvider;->getContext()Landroid/content/ContentResolver;
+                move-result-object v0
+                check-cast v0, Landroid/content/Context;
+                invoke-static { v0 }, Lcom/google/firebase/FirebaseApp;->initializeApp(Landroid/content/Context;)Lcom/google/firebase/FirebaseApp;
+                const/4 v1, 0x1
+                return v1
             """
         )
     }

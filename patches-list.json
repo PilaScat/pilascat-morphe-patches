@@ -54,56 +54,27 @@
       ]
     },
     {
-      "name": "Unlock premium",
-      "description": "Reports the user as premium so premium maps, radar and features are enabled.",
+      "name": "Bypass consent manager",
+      "description": "Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown.",
       "default": true,
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.Meteosolutions.Meteo3b",
-          "name": "3B Meteo",
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
           "description": null,
           "apkFileType": "XAPK",
-          "appIconColor": "#005B9A",
+          "appIconColor": "#009EE0",
           "signatures": [
-            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
           ],
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.9.24",
+              "version": "2026.23.1",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 23,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove ad banners",
-      "description": "Stops the in-app banner/promo slot from loading or adding any ad view.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.Meteosolutions.Meteo3b",
-          "name": "3B Meteo",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#005B9A",
-          "signatures": [
-            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "4.9.24",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 23,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -141,64 +112,6 @@
       "options": []
     },
     {
-      "name": "Unlock subscription",
-      "description": "Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "de.wetteronline.wetterapp",
-          "name": "WetterOnline",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#009EE0",
-          "signatures": [
-            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2026.23.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass consent manager",
-      "description": "Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "de.wetteronline.wetterapp",
-          "name": "WetterOnline",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#009EE0",
-          "signatures": [
-            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2026.23.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Force dark theme",
       "description": "Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting.",
       "default": true,
@@ -228,8 +141,95 @@
       "options": []
     },
     {
+      "name": "Remove ad banners",
+      "description": "Stops the in-app banner/promo slot from loading or adding any ad view.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove ads",
       "description": "Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Reports the user as premium so premium maps, radar and features are enabled.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock subscription",
+      "description": "Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features.",
       "default": true,
       "category": null,
       "compatiblePackages": [

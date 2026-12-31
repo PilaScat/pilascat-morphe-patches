@@ -1,3 +1,10 @@
+## [1.2.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-31)
+
+### ✨ New Features
+
+* add patches for NYT, WSJ, Reuters, 3B Meteo, WetterOnline and Prezzi Benzina ([7bd5a4c](https://github.com/PilaScat/pilascat-morphe-patches/commit/7bd5a4c3229495af55830e2ce8125d4cc285775f))
+* force dark theme for Wetter, ads+CMP bypass for 3B Meteo, drop Fuel patches ([065b02f](https://github.com/PilaScat/pilascat-morphe-patches/commit/065b02f4ac7ea2f23126baf79255c522bc9684bd))
+
 ## [1.2.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-31)
 
 ### ✨ New Features

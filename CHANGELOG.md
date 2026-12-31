@@ -1,3 +1,9 @@
+## [1.5.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* resolve crash after consent patches in Wetter and 3B Meteo ([5087cae](https://github.com/PilaScat/pilascat-morphe-patches/commit/5087caeb999c91130972c7b2756d3ffd47e44a6c))
+
 ## [1.5.0-dev.3](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-31)
 
 ### 🐛 Bug Fixes

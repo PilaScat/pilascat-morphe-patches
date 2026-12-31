@@ -101,6 +101,81 @@ internal object JCThemeStateFingerprint : Fingerprint(
     filters = listOf(opcode(Opcode.CHECK_CAST))
 )
 
+// AppsFlyer SDK entry points: start() boots the tracking SDK, log* push
+// events/locations to AppsFlyer servers.
+internal object AppsFlyerStartFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "start",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;")
+)
+
+internal object AppsFlyerStartKeyFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "start",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;")
+)
+
+internal object AppsFlyerStartListenerFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "start",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Ljava/lang/String;",
+        "Lcom/appsflyer/attribution/AppsFlyerRequestListener;"
+    )
+)
+
+internal object AppsFlyerLogEventFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "logEvent",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/util/Map;")
+)
+
+internal object AppsFlyerLogEventListenerFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "logEvent",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Ljava/lang/String;",
+        "Ljava/util/Map;",
+        "Lcom/appsflyer/attribution/AppsFlyerRequestListener;"
+    )
+)
+
+internal object AppsFlyerLogSessionFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "logSession",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;")
+)
+
+internal object AppsFlyerLogLocationFingerprint : Fingerprint(
+    definingClass = "Lcom/appsflyer/internal/AFa1uSDK;",
+    name = "logLocation",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "D", "D")
+)
+
+// Firebase / Google Mobile Ads auto-initialization providers.
+internal object FirebaseInitProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/firebase/provider/FirebaseInitProvider;",
+    name = "onCreate",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+internal object MobileAdsInitProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/ads/MobileAdsInitProvider;",
+    name = "onCreate",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
 @Suppress("unused")
 val wetterUnlockPatch = patch(
     name = "Unlock subscription",
@@ -235,6 +310,49 @@ val wetterRemoveAdsPatch = patch(
 
     execute {
         AdSlotGateFingerprint.method.replaceInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+
+        // Kill the ad SDK auto-init so no ad ID / config fetch happens either.
+        MobileAdsInitProviderFingerprint.method.replaceInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+    }
+}
+
+@Suppress("unused")
+val wetterBlockTrackingPatch = patch(
+    name = "Block data collection",
+    description = "Stops AppsFlyer from starting or uploading events/sessions/locations " +
+        "and disables Firebase auto-initialization, so no analytics data leaves the device.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_WETTER)
+
+    execute {
+        // SDK boot + every event/upload entry point becomes a no-op.
+        for (fingerprint in listOf(
+            AppsFlyerStartFingerprint,
+            AppsFlyerStartKeyFingerprint,
+            AppsFlyerStartListenerFingerprint,
+            AppsFlyerLogEventFingerprint,
+            AppsFlyerLogEventListenerFingerprint,
+            AppsFlyerLogSessionFingerprint,
+            AppsFlyerLogLocationFingerprint
+        )) {
+            fingerprint.method.addInstructions(0, "return-void")
+        }
+
+        // Firebase initialization provider never runs.
+        FirebaseInitProviderFingerprint.method.replaceInstructions(
             0,
             """
                 const/4 v0, 0x0

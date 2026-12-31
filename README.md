@@ -9,10 +9,12 @@ Morphe patches by PilaScat.
 | 3B Meteo | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. | [Morphe](https://morphe.software) |
 | 3B Meteo | **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. | [Morphe](https://morphe.software) |
 | 3B Meteo | **Disable consent popup** | Never launches the iubenda consent notice/popup activity. | [Morphe](https://morphe.software) |
+| 3B Meteo | **Block data collection** | Stops iubenda from registering/fetching the consent config and kills Sentry, Firebase and Google Mobile Ads auto-init providers, so no analytics data leaves the device. | [Morphe](https://morphe.software) |
 | WetterOnline | **Unlock subscription** | Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features. | [Morphe](https://morphe.software) |
 | WetterOnline | **Bypass consent manager** | Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown. | [Morphe](https://morphe.software) |
 | WetterOnline | **Force dark theme** | Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting. | [Morphe](https://morphe.software) |
 | WetterOnline | **Remove ads** | Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate. | [Morphe](https://morphe.software) |
+| WetterOnline | **Block data collection** | Neutralizes every AppsFlyer entry point (start, events, sessions, location) and disables the Firebase auto-init provider, so no tracking data leaves the device. | [Morphe](https://morphe.software) |
 | X | **App lock** | Asks for the fingerprint, face or screen lock when the app opens and when it returns after the delay chosen in the patch options. The preview in recent apps stays blank. | [Piko](https://github.com/crimera/piko) |
 
 Each patch is its own switch: include it when patching to turn it on, leave it out to keep the app
@@ -31,12 +33,12 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**8 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.3.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.3.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**3B Meteo**](PATCHES.md#3b-meteo-commeteosolutionsmeteo3b) | 3 | `4.9.24` | [`com.Meteosolutions.Meteo3b`](https://play.google.com/store/apps/details?id=com.Meteosolutions.Meteo3b) |
-| 2 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 4 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
+| 1 | [**3B Meteo**](PATCHES.md#3b-meteo-commeteosolutionsmeteo3b) | 4 | `4.9.24` | [`com.Meteosolutions.Meteo3b`](https://play.google.com/store/apps/details?id=com.Meteosolutions.Meteo3b) |
+| 2 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 5 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
 | 3 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.48.1-prod.01`, `12.43.0-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
 <!-- PATCHES_END -->
 

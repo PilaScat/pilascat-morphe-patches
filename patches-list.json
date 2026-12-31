@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.3.0-dev.1",
   "patches": [
     {
       "name": "App lock",
@@ -52,6 +52,64 @@
           }
         }
       ]
+    },
+    {
+      "name": "Block data collection",
+      "description": "Disables Sentry crash/telemetry upload and Firebase auto-initialization so no diagnostic or analytics data leaves the device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.Meteosolutions.Meteo3b",
+          "name": "3B Meteo",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "41ff2de94fb33930710f72093bbf102dc03e35f9a60e96693b7cd090bd5b2bfb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.9.24",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block data collection",
+      "description": "Stops AppsFlyer from starting or uploading events/sessions/locations and disables Firebase auto-initialization, so no analytics data leaves the device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "de.wetteronline.wetterapp",
+          "name": "WetterOnline",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#009EE0",
+          "signatures": [
+            "7bf4ea7a5cdc7309e1c9984ceff666e99852599be0b8b8ab5c83e0656fdf7a7e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Bypass consent manager",

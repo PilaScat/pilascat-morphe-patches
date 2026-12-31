@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **22 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **31 patches** across **10 apps** · back to [README](README.md)
 
 ---
 
@@ -17,15 +17,49 @@
 
 ---
 
+## Bloomberg (com.bloomberg.android.plus)
+
+**Supported versions:** `6.73.0`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Blocks AppsFlyer attribution tracking and the Iterable marketing SDK (initialization and event pipeline). |
+
+---
+
+## Financial Times (com.ft.news)
+
+**Supported versions:** `2.307.0`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Neutralizes the AppsFlyer SDK (start and event tracking), so no analytics data leaves the device. |
+| **Skip login** | Reports the user as already logged in so the login screen is skipped.<br><sub>Options: Skip login (disabled by default)</sub> |
+
+---
+
+## The Guardian (com.guardian)
+
+**Supported versions:** `6.174.1`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | No-ops the Ophan analytics event transport, so no tracking events leave the device. |
+| **Bypass consent manager** | Neutralizes the Sourcepoint consent manager so consent is always reported as accepted and no popup is shown. |
+| **Remove ads** | Blocks every ad slot at the load gate and no-ops the ad request pipeline, so no ad is ever requested or rendered. |
+| **Unlock premium** | Never shows the premium subscription overlay for subscribers. |
+
+---
+
 ## Reuters (com.thomsonreuters.reuters)
 
 **Supported versions:** `8.2.1`
 
 | Patch | Details |
 |---|---|
-| **Block data collection** | Prevents the Braze SDK from configuring, so no engagement events, sessions or push tokens are collected and transmitted. |
-| **Bypass consent manager** | Blocks every OneTrust UI surface (auto banner, banner UI, purpose list and preference center), so no consent screen is shown. |
-| **Unlock premium** | Forces the Sophi Paywall engine to always answer 'no wall' (WallVisibility.NEVER), unlocking paywalled and registration-gated articles. |
+| **Block data collection** | Disables the Braze SDK at configuration time, so no Braze events or sessions are ever sent. |
+| **Bypass consent manager** | Neutralizes the OneTrust SDK: banner, preference center and consent UI are never shown. |
+| **Unlock premium** | Forces the Sophi paywall decision to 'never show a wall', unlocking the paywall, regwall and metered articles. |
 
 ---
 
@@ -43,16 +77,27 @@
 
 ---
 
-## The Wall Street Journal (wsj.reader_sp)
+## Wall Street Journal (wsj.reader_sp)
 
 **Supported versions:** `15.15.0.46456`
 
 | Patch | Details |
 |---|---|
-| **Block data collection** | No-ops AppsFlyer attribution, Adobe Experience Cloud tracking and Firebase auto-initialization, so no analytics data leaves the device. |
-| **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown, the campaign message is never loaded and the hidden consent WebView is not preloaded. |
+| **Block data collection** | No-ops Adobe Experience Cloud tracking, stops the AppsFlyer referrer collector and disables Firebase auto-initialization, so no analytics data leaves the device. |
+| **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown and the consent message is never fetched. |
 | **Remove ads** | Disables Google Mobile Ads initialization and the Amazon AAX bidder bootstrap, so no ad is ever requested or rendered. |
 | **Unlock premium** | Forces every local entitlement and access check to succeed and the server paywall verdict to 'granted', unlocking the full paywall and subscriber-only articles. |
+
+---
+
+## Washington Post (com.washingtonpost.android)
+
+**Supported versions:** `7.23.1`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | No-ops AppsFlyer attribution tracking and the Amazon APS GDPR consent calculation, so no analytics data leaves the device. |
+| **Bypass consent manager** | Neutralizes the OneTrust publishers SDK so every consent lookup returns 'granted' and no cookie/privacy popup or blocking message appears. |
 
 ---
 

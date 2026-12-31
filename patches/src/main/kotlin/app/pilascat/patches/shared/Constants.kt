@@ -85,6 +85,70 @@ object Constants {
         )
     )
 
+    val COMPATIBILITY_WAPO = Compatibility(
+        name = "The Washington Post",
+        packageName = "com.washingtonpost.android",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x000000,
+        signatures = setOf(
+            "f2283600a2e11ecf30efb5c756ac8abb7445f274787b67e91be5535312b45e5d"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "7.23.1",
+                minSdk = 32
+            )
+        )
+    )
+
+    val COMPATIBILITY_GUARDIAN = Compatibility(
+        name = "The Guardian",
+        packageName = "com.guardian",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x052962,
+        signatures = setOf(
+            "4965429ead99251c84c2d557d4e6f36c7bc3b35c1ea18e1996bcca13e55a9e7d"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "6.174.121373",
+                minSdk = 28
+            )
+        )
+    )
+
+    val COMPATIBILITY_BLOOMBERG = Compatibility(
+        name = "Bloomberg",
+        packageName = "com.bloomberg.android.plus",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x000000,
+        signatures = setOf(
+            "dbdd086cce39b99722c91d455d092a6f70044606a694c4cb9823acc11df5531d"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "6.73.0.5765603.63ad99ac1",
+                minSdk = 24
+            )
+        )
+    )
+
+    val COMPATIBILITY_FT = Compatibility(
+        name = "Financial Times",
+        packageName = "com.ft.news",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x99EDEF,
+        signatures = setOf(
+            "4dd421e5d258fe93f251c2da3da435c812022aef81ddc204f70eb4f6204d6152"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "2.307.0-snapshot.120.188502857198963.18362+990b447",
+                minSdk = 26
+            )
+        )
+    )
+
     val COMPATIBILITY_X = Compatibility(
         name = "X",
         packageName = "com.twitter.android",

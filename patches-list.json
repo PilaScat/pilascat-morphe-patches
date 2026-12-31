@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.5.0-dev.4",
+  "version": "1.5.0-dev.5",
   "patches": [
     {
       "name": "App lock",
@@ -55,7 +55,7 @@
     },
     {
       "name": "Block data collection",
-      "description": "Disables Sentry crash/telemetry upload and Firebase auto-initialization so no diagnostic or analytics data leaves the device.",
+      "description": "Disables Sentry crash/telemetry upload so no diagnostic data leaves the device.",
       "default": true,
       "category": null,
       "compatiblePackages": [

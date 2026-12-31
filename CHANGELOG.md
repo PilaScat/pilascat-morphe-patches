@@ -1,3 +1,9 @@
+## [1.5.0-dev.5](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.4...v1.5.0-dev.5) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* avoid Firebase Perf startup deadlock in 3B Meteo ([93fb39e](https://github.com/PilaScat/pilascat-morphe-patches/commit/93fb39e1693d421ec46367156c964f59162159fd))
+
 ## [1.5.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-31)
 
 ### 🐛 Bug Fixes

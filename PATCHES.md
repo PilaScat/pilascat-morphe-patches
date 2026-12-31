@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0-dev.4** (`dev`) · **15 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.5** (`dev`) · **15 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Patch | Details |
 |---|---|
-| **Block data collection** | Disables Sentry crash/telemetry upload and Firebase auto-initialization so no diagnostic or analytics data leaves the device. |
+| **Block data collection** | Disables Sentry crash/telemetry upload so no diagnostic data leaves the device. |
 | **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
 | **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |

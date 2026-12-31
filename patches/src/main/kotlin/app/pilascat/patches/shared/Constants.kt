@@ -85,22 +85,6 @@ object Constants {
         )
     )
 
-    val COMPATIBILITY_FUEL = Compatibility(
-        name = "Prezzi Benzina",
-        packageName = "org.vernazza.androidfuel",
-        apkFileType = ApkFileType.APK,
-        appIconColor = 0xE30613,
-        signatures = setOf(
-            "6f6bf6e9c8968466b297552ddb61a1ed684d35604cfb5805298668439a7f08e2"
-        ),
-        targets = listOf(
-            AppTarget(
-                version = "3.26.10.16",
-                minSdk = 24
-            )
-        )
-    )
-
     val COMPATIBILITY_X = Compatibility(
         name = "X",
         packageName = "com.twitter.android",

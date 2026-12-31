@@ -1,3 +1,9 @@
+## [1.6.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-31)
+
+### ✨ New Features
+
+* add Washington Post, The Guardian, Bloomberg and Financial Times patches ([5e72726](https://github.com/PilaScat/pilascat-morphe-patches/commit/5e72726f801a0b4f20949ca63cc389725982e947))
+
 ## [1.6.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-31)
 
 ### ✨ New Features

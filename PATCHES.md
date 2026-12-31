@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **22 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **22 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -23,9 +23,9 @@
 
 | Patch | Details |
 |---|---|
-| **Block data collection** | Disables the Braze SDK at configuration time, so no Braze events or sessions are ever sent. |
-| **Bypass consent manager** | Neutralizes the OneTrust SDK: banner, preference center and consent UI are never shown. |
-| **Unlock premium** | Forces the Sophi paywall decision to 'never show a wall', unlocking the paywall, regwall and metered articles. |
+| **Block data collection** | Prevents the Braze SDK from configuring, so no engagement events, sessions or push tokens are collected and transmitted. |
+| **Bypass consent manager** | Blocks every OneTrust UI surface (auto banner, banner UI, purpose list and preference center), so no consent screen is shown. |
+| **Unlock premium** | Forces the Sophi Paywall engine to always answer 'no wall' (WallVisibility.NEVER), unlocking paywalled and registration-gated articles. |
 
 ---
 
@@ -43,14 +43,14 @@
 
 ---
 
-## Wall Street Journal (wsj.reader_sp)
+## The Wall Street Journal (wsj.reader_sp)
 
 **Supported versions:** `15.15.0.46456`
 
 | Patch | Details |
 |---|---|
-| **Block data collection** | No-ops Adobe Experience Cloud tracking, stops the AppsFlyer referrer collector and disables Firebase auto-initialization, so no analytics data leaves the device. |
-| **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown and the consent message is never fetched. |
+| **Block data collection** | No-ops AppsFlyer attribution, Adobe Experience Cloud tracking and Firebase auto-initialization, so no analytics data leaves the device. |
+| **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown, the campaign message is never loaded and the hidden consent WebView is not preloaded. |
 | **Remove ads** | Disables Google Mobile Ads initialization and the Amazon AAX bidder bootstrap, so no ad is ever requested or rendered. |
 | **Unlock premium** | Forces every local entitlement and access check to succeed and the server paywall verdict to 'granted', unlocking the full paywall and subscriber-only articles. |
 

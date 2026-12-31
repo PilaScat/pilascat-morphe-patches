@@ -45,14 +45,14 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.5.0](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**22 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.6.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**22 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**3B Meteo**](PATCHES.md#3b-meteo-commeteosolutionsmeteo3b) | 4 | `4.9.24` | [`com.Meteosolutions.Meteo3b`](https://play.google.com/store/apps/details?id=com.Meteosolutions.Meteo3b) |
 | 2 | [**Reuters**](PATCHES.md#reuters-comthomsonreutersreuters) | 3 | `8.2.1` | [`com.thomsonreuters.reuters`](https://play.google.com/store/apps/details?id=com.thomsonreuters.reuters) |
 | 3 | [**The New York Times**](PATCHES.md#the-new-york-times-comnytimesandroid) | 5 | `12.5.0` | [`com.nytimes.android`](https://play.google.com/store/apps/details?id=com.nytimes.android) |
-| 4 | [**Wall Street Journal**](PATCHES.md#wall-street-journal-wsjreader_sp) | 4 | `15.15.0.46456` | [`wsj.reader_sp`](https://play.google.com/store/apps/details?id=wsj.reader_sp) |
+| 4 | [**The Wall Street Journal**](PATCHES.md#the-wall-street-journal-wsjreader_sp) | 4 | `15.15.0.46456` | [`wsj.reader_sp`](https://play.google.com/store/apps/details?id=wsj.reader_sp) |
 | 5 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 5 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
 | 6 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.48.1-prod.01`, `12.43.0-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
 <!-- PATCHES_END -->

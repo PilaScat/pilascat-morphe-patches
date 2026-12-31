@@ -1,3 +1,9 @@
+## [1.6.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-31)
+
+### ✨ New Features
+
+* add Wall Street Journal and Reuters patches ([876daf8](https://github.com/PilaScat/pilascat-morphe-patches/commit/876daf809f81d653acbddeeaee5714185689bb60))
+
 ## [1.5.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-31)
 
 ### ✨ New Features

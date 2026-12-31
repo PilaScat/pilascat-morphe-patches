@@ -1,3 +1,13 @@
+## [1.5.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-31)
+
+### ✨ New Features
+
+* add New York Times patches (ads, tracking, consent, paywall, onboarding) ([cf6f3d0](https://github.com/PilaScat/pilascat-morphe-patches/commit/cf6f3d0a61200f38ae15a32b3eba6be780f82733))
+
+### 🐛 Bug Fixes
+
+* correct 3bmeteo iubenda fetch kill and wetter FirebaseInitProvider return value ([155bf82](https://github.com/PilaScat/pilascat-morphe-patches/commit/155bf8255856c0c0afa17d0464f5716f546b21ae))
+
 ## [1.4.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-31)
 
 ### ✨ New Features

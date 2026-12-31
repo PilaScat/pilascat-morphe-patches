@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0",
+  "version": "1.5.0-dev.1",
   "patches": [
     {
       "name": "App lock",
@@ -84,6 +84,35 @@
     },
     {
       "name": "Block data collection",
+      "description": "No-ops AppsFlyer and comScore tracking (events, sessions, locations, lifecycle) and disables Firebase auto-initialization, so no analytics data leaves the device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block data collection",
       "description": "Stops AppsFlyer from starting or uploading events/sessions/locations and disables Firebase auto-initialization, so no analytics data leaves the device.",
       "default": true,
       "category": null,
@@ -104,6 +133,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass consent manager",
+      "description": "Neutralizes the Purr consent SDK: directive lookups return null and the consent UI never offers to show, so no cookie/privacy popup or blocking message appears.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -229,6 +287,35 @@
     },
     {
       "name": "Remove ads",
+      "description": "Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate.",
       "default": true,
       "category": null,
@@ -249,6 +336,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip onboarding & offers",
+      "description": "Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -278,6 +394,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock subscription",
+      "description": "Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

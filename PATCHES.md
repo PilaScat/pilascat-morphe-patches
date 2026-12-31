@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.0** (`main`) · **10 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **15 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -14,6 +14,20 @@
 | **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
 | **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |
+
+---
+
+## The New York Times (com.nytimes.android)
+
+**Supported versions:** `12.5.0`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | No-ops AppsFlyer and comScore tracking (events, sessions, locations, lifecycle) and disables Firebase auto-initialization, so no analytics data leaves the device. |
+| **Bypass consent manager** | Neutralizes the Purr consent SDK: directive lookups return null and the consent UI never offers to show, so no cookie/privacy popup or blocking message appears. |
+| **Remove ads** | Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider. |
+| **Skip onboarding &amp; offers** | Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them. |
+| **Unlock subscription** | Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features. |
 
 ---
 

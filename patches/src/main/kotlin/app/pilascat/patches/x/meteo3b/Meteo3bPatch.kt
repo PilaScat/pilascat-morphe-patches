@@ -30,6 +30,51 @@ internal object IubendaLaunchConsentFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Z")
 )
 
+// iubenda SDK setup: d(Context, IubendaCMPConfig) loads the remote config,
+// e/f are the fetch/refresh entry points.
+internal object IubendaSetupFingerprint : Fingerprint(
+    definingClass = "Lcom/iubenda/iab/f;",
+    name = "d",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Lcom/iubenda/iab/IubendaCMPConfig;")
+)
+
+internal object IubendaFetchFingerprint : Fingerprint(
+    definingClass = "Lcom/iubenda/iab/f;",
+    name = "e",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;")
+)
+
+internal object IubendaRefreshFingerprint : Fingerprint(
+    definingClass = "Lcom/iubenda/iab/f;",
+    name = "f",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;")
+)
+
+// Sentry crash/telemetry auto-init provider.
+internal object SentryInitProviderFingerprint : Fingerprint(
+    definingClass = "Lio/sentry/android/core/SentryInitProvider;",
+    name = "onCreate",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+internal object FirebaseInitProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/firebase/provider/FirebaseInitProvider;",
+    name = "onCreate",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
+internal object MobileAdsInitProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/ads/MobileAdsInitProvider;",
+    name = "onCreate",
+    returnType = "Z",
+    parameters = emptyList()
+)
+
 @Suppress("unused")
 val meteo3bUnlockPatch = patch(
     name = "Unlock premium",
@@ -65,6 +110,15 @@ val meteo3bRemoveAdsPatch = patch(
                 return-void
             """
         )
+
+        // Kill the ad SDK auto-init so no ad ID / config fetch happens either.
+        MobileAdsInitProviderFingerprint.method.replaceInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
     }
 }
 
@@ -83,5 +137,40 @@ val meteo3bConsentPatch = patch(
                 return-void
             """
         )
+
+        // Also kill SDK setup/fetch so no consent config is downloaded or
+        // stored — the popup removal alone would still allow collection.
+        for (fingerprint in listOf(
+            IubendaSetupFingerprint,
+            IubendaFetchFingerprint,
+            IubendaRefreshFingerprint
+        )) {
+            fingerprint.method.addInstructions(0, "return-void")
+        }
+    }
+}
+
+@Suppress("unused")
+val meteo3bBlockTrackingPatch = patch(
+    name = "Block data collection",
+    description = "Disables Sentry crash/telemetry upload and Firebase auto-initialization " +
+        "so no diagnostic or analytics data leaves the device.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_METEO3B)
+
+    execute {
+        for (fingerprint in listOf(
+            SentryInitProviderFingerprint,
+            FirebaseInitProviderFingerprint
+        )) {
+            fingerprint.method.replaceInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return v0
+                """
+            )
+        }
     }
 }

@@ -1,8 +1,8 @@
-## [1.3.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.2.0...v1.3.0-dev.1) (2026-12-31)
+## [1.3.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-31)
 
 ### ✨ New Features
 
-* **wetter,meteo3b:** add Block data collection patches for AppsFlyer/iubenda/Sentry/Firebase tracking ([955963d](https://github.com/PilaScat/pilascat-morphe-patches/commit/955963df9504b61744e56597eab00bf14f2ac728))
+* **wetter,meteo3b:** Block data collection patches + updated docs ([7ab1cf2](https://github.com/PilaScat/pilascat-morphe-patches/commit/7ab1cf29db16a72f78aceafc3998c0efa49c5567))
 
 ## [1.2.0](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-31)
 

@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* no-op comScore Java wrappers instead of native bridge methods ([a27793b](https://github.com/PilaScat/pilascat-morphe-patches/commit/a27793bfc8150c284498237aa710bd18590ca10d))
+
 ## [1.5.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-31)
 
 ### ✨ New Features

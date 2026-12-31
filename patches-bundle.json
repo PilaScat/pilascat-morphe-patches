@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T17:49:54",
-  "description": "## [1.6.0-dev.1](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-31)\n\n### ✨ New Features\n\n* add Wall Street Journal and Reuters patches ([876daf8](https://github.com/PilaScat/pilascat-morphe-patches/commit/876daf809f81d653acbddeeaee5714185689bb60))",
-  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.1/patches-1.6.0-dev.1.mpp",
+  "created_at": "2026-12-31T22:45:27",
+  "description": "## [1.6.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-31)\n\n### ✨ New Features\n\n* add Washington Post, The Guardian, Bloomberg and Financial Times patches ([5e72726](https://github.com/PilaScat/pilascat-morphe-patches/commit/5e72726f801a0b4f20949ca63cc389725982e947))",
+  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.2/patches-1.6.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.1"
+  "version": "1.6.0-dev.2"
 }

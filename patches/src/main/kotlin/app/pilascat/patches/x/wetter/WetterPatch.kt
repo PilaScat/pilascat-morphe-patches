@@ -178,7 +178,7 @@ internal object MobileAdsInitProviderFingerprint : Fingerprint(
 
 @Suppress("unused")
 val wetterUnlockPatch = patch(
-    name = "Unlock subscription",
+    name = "Unlock premium",
     description = "Forces the local purchase check to always succeed, unlocking " +
         "premium radar, stream customization and other subscriber features.",
     default = true

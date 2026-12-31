@@ -245,8 +245,8 @@ internal object ComscoreUxInactiveFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val nytUnlockSubscriptionPatch = patch(
-    name = "Unlock subscription",
+val nytUnlockPremiumPatch = patch(
+    name = "Unlock premium",
     description = "Forces every local entitlement check to succeed, unlocking the " +
         "full paywall, metered articles and subscriber-only features.",
     default = true

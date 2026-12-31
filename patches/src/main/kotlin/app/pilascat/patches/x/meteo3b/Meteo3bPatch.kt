@@ -101,7 +101,7 @@ val meteo3bUnlockPatch = patch(
 
 @Suppress("unused")
 val meteo3bRemoveAdsPatch = patch(
-    name = "Remove ad banners",
+    name = "Remove ads",
     description = "Stops the in-app banner/promo slot from loading or adding any ad view.",
     default = true
 ) {
@@ -129,7 +129,7 @@ val meteo3bRemoveAdsPatch = patch(
 
 @Suppress("unused")
 val meteo3bConsentPatch = patch(
-    name = "Disable consent popup",
+    name = "Bypass consent manager",
     description = "Never launches the iubenda consent notice/popup activity.",
     default = true
 ) {

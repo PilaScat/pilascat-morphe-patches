@@ -11,8 +11,8 @@
 | Patch | Details |
 |---|---|
 | **Block data collection** | Disables Sentry crash/telemetry upload so no diagnostic data leaves the device. |
-| **Disable consent popup** | Never launches the iubenda consent notice/popup activity. |
-| **Remove ad banners** | Stops the in-app banner/promo slot from loading or adding any ad view. |
+| **Bypass consent manager** | Never launches the iubenda consent notice/popup activity. |
+| **Remove ads** | Stops the in-app banner/promo slot from loading or adding any ad view. |
 | **Unlock premium** | Reports the user as premium so premium maps, radar and features are enabled. |
 
 ---
@@ -27,7 +27,7 @@
 | **Bypass consent manager** | Neutralizes the Purr consent SDK: directive lookups return null and the consent UI never offers to show, so no cookie/privacy popup or blocking message appears. |
 | **Remove ads** | Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider. |
 | **Skip onboarding &amp; offers** | Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them. |
-| **Unlock subscription** | Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features. |
+| **Unlock premium** | Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features. |
 
 ---
 
@@ -41,7 +41,7 @@
 | **Bypass consent manager** | Neutralizes the Sourcepoint consent flow so no cookie/privacy popup or blocking message is shown. |
 | **Force dark theme** | Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting. |
 | **Remove ads** | Blocks every gated ad placement (banner, stream, interstitial, ticker, radar slots) at the ad slot gate. |
-| **Unlock subscription** | Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features. |
+| **Unlock premium** | Forces the local purchase check to always succeed, unlocking premium radar, stream customization and other subscriber features. |
 
 ---
 

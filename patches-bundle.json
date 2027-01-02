@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T10:13:31",
-  "description": "## [1.6.0-dev.3](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2027-01-02)\n\n### ✨ New Features\n\n* add Italian news patches (Corriere, Repubblica, Sole 24 Ore, ANSA, Sky TG24) ([f7272ac](https://github.com/PilaScat/pilascat-morphe-patches/commit/f7272acc2c7f314d31435c88f52a196bb79a626a))",
-  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.3/patches-1.6.0-dev.3.mpp",
+  "created_at": "2027-01-02T10:52:32",
+  "description": "## [1.6.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2027-01-02)\n\n### ✨ New Features\n\n* add Block data collection to Sky TG24 and Bypass consent + Block data collection to ANSA ([bdb046f](https://github.com/PilaScat/pilascat-morphe-patches/commit/bdb046fd02f69ef2ade3b3e64b6ec0d25bbd9283))",
+  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.4/patches-1.6.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.3"
+  "version": "1.6.0-dev.4"
 }

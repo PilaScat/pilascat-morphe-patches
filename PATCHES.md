@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.3** (`dev`) · **43 patches** across **15 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.4** (`dev`) · **46 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -23,6 +23,8 @@
 
 | Patch | Details |
 |---|---|
+| **Block data collection** | No-ops the Google telemetry upload job (Firebase Analytics and Crashlytics event batches), so no analytics events ever leave the device. FCM push delivery is untouched. |
+| **Bypass consent manager** | Never shows the iubenda CMP popup and forces its consent queries to report full consent (GDPR + Google ADs personalized). SDK setup is left intact to avoid null-holder crashes. |
 | **Remove ads** | Blocks AppLovin SDK initialization and suppresses interstitial ad display. |
 
 ---
@@ -103,6 +105,7 @@
 | Patch | Details |
 |---|---|
 | **Block consent prompts** | Prevents the Sourcepoint consent SDK from loading privacy messages. |
+| **Block data collection** | No-ops the Google telemetry upload job (Firebase Analytics and Crashlytics event batches), so no analytics events ever leave the device. FCM push delivery is untouched. |
 | **Remove ads** | Blocks Google Mobile Ads initialization and Ad Manager ad loading. |
 
 ---

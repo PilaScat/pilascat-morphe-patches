@@ -1,3 +1,9 @@
+## [1.6.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2027-01-02)
+
+### ✨ New Features
+
+* add Block data collection to Sky TG24 and Bypass consent + Block data collection to ANSA ([bdb046f](https://github.com/PilaScat/pilascat-morphe-patches/commit/bdb046fd02f69ef2ade3b3e64b6ec0d25bbd9283))
+
 ## [1.6.0-dev.3](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2027-01-02)
 
 ### ✨ New Features

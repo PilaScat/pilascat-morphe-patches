@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T10:52:32",
-  "description": "## [1.6.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2027-01-02)\n\n### ✨ New Features\n\n* add Block data collection to Sky TG24 and Bypass consent + Block data collection to ANSA ([bdb046f](https://github.com/PilaScat/pilascat-morphe-patches/commit/bdb046fd02f69ef2ade3b3e64b6ec0d25bbd9283))",
-  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.4/patches-1.6.0-dev.4.mpp",
+  "created_at": "2027-01-02T12:13:31",
+  "description": "## [1.6.0-dev.5](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.4...v1.6.0-dev.5) (2027-01-02)\n\n### ✨ New Features\n\n* add Hide upsell pop-ups to NYT and Hide prediction markets to WSJ ([ba978ed](https://github.com/PilaScat/pilascat-morphe-patches/commit/ba978eddae38b02fdbb63c8b0b3ac9bb7479608b))",
+  "download_url": "https://github.com/PilaScat/pilascat-morphe-patches/releases/download/v1.6.0-dev.5/patches-1.6.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.4"
+  "version": "1.6.0-dev.5"
 }

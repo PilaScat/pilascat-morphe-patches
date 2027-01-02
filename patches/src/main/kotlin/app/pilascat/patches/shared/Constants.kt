@@ -53,6 +53,87 @@ object Constants {
         )
     )
 
+    val COMPATIBILITY_CORRIERE = Compatibility(
+        name = "Corriere della Sera",
+        packageName = "it.rcs.corriere",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xFF0000,
+        signatures = setOf(
+            "8d47a55b5d3ef9b884c9a7b08b2da10d1b30bc09c5f64cd3907c4f9555b7919f",
+            "6e85814bdcf9505bda8dd861da187210152da597f7c4c2ca17f4dce968410e8e"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "8.1.0",
+                minSdk = 32
+            )
+        )
+    )
+
+    val COMPATIBILITY_REPBBLICA = Compatibility(
+        name = "la Repubblica",
+        packageName = "com.paperlit.android.repubblica",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xFF0000,
+        signatures = setOf(
+            "947c20c68b5298c49dce385af3942a68f3c3fe4f9bee051cef3bea3942a9429e"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "10.1.9",
+                minSdk = 26
+            )
+        )
+    )
+
+    val COMPATIBILITY_SOLE24ORE = Compatibility(
+        name = "Il Sole 24 Ore",
+        packageName = "it.ilsole24ore.android",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xFF6600,
+        signatures = setOf(
+            "3c14cbe17d036c3c0c39a837547f2b33fc0c6bb981f3b9b11279b2474989c354"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "4.0.32",
+                minSdk = 28
+            )
+        )
+    )
+
+    val COMPATIBILITY_ANSA = Compatibility(
+        name = "ANSA",
+        packageName = "it.ansa.app",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x005B9A,
+        signatures = setOf(
+            "4a56fef1ecb061105f99221a062afa863fe6c045da6bde0b64aa3b5d5bac8bb3"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "1.0.21",
+                minSdk = 26
+            )
+        )
+    )
+
+    val COMPATIBILITY_SKYTG24 = Compatibility(
+        name = "Sky TG24",
+        packageName = "com.bskyb.tg24.android",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x000000,
+        signatures = setOf(
+            "416a4592ae2c583de3cc9490ff929712f7d92959073214c864f49b3b399de240"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = "6.21.0",
+                minSdk = 28
+            )
+        )
+    )
+
     val COMPATIBILITY_METEO3B = Compatibility(
         name = "3B Meteo",
         packageName = "com.Meteosolutions.Meteo3b",

@@ -47,6 +47,16 @@ private val SpLoadMessageWithSlot = Fingerprint(
 // InteractionsNetworkService) is fully R8-obfuscated (single-letter
 // method names, obfuscated Ktor types), so it is intentionally not
 // fingerprinted here to keep the patch robust across builds.
+// The same applies to the Urban Airship SDK core (2980 classes, fully
+// obfuscated in TG24); only the Google telemetry upload path has a
+// stable, non-obfuscated entry point.
+
+// Google telemetry upload service (Firebase Analytics / Crashlytics events)
+private val JobStartUpload = Fingerprint(
+    definingClass = "Lcom/google/android/datatransport/runtime/scheduling/jobscheduling/JobInfoSchedulerService;",
+    name = "onStartJob",
+    parameters = listOf("Landroid/app/job/JobParameters;")
+)
 
 // --------------------------------------------------------------
 // Patches
@@ -78,5 +88,18 @@ val skyTg24BlockConsentPatch = patch(
     execute {
         SpLoadMessage.method.addInstructions(0, "return-void")
         SpLoadMessageWithSlot.method.addInstructions(0, "return-void")
+    }
+}
+
+@Suppress("unused")
+val skyTg24BlockDataCollectionPatch = patch(
+    name = "Block data collection",
+    description = "No-ops the Google telemetry upload job (Firebase Analytics and Crashlytics event batches), so no analytics events ever leave the device. FCM push delivery is untouched.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_SKYTG24)
+
+    execute {
+        JobStartUpload.method.addInstructions(0, "const/4 v0, 0x0\nreturn v0")
     }
 }

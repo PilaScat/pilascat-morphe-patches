@@ -1,3 +1,9 @@
+## [1.6.0-dev.3](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2027-01-02)
+
+### ✨ New Features
+
+* add Italian news patches (Corriere, Repubblica, Sole 24 Ore, ANSA, Sky TG24) ([f7272ac](https://github.com/PilaScat/pilascat-morphe-patches/commit/f7272acc2c7f314d31435c88f52a196bb79a626a))
+
 ## [1.6.0-dev.2](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-31)
 
 ### ✨ New Features

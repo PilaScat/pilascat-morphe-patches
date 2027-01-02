@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0-dev.2",
+  "version": "1.6.0-dev.3",
   "patches": [
     {
       "name": "App lock",
@@ -54,6 +54,35 @@
       ]
     },
     {
+      "name": "Block consent prompts",
+      "description": "Prevents the Sourcepoint consent SDK from loading privacy messages.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bskyb.tg24.android",
+          "name": "Sky TG24",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#000000",
+          "signatures": [
+            "416a4592ae2c583de3cc9490ff929712f7d92959073214c864f49b3b399de240"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.21.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Block data collection",
       "description": "Blocks AppsFlyer attribution tracking and the Iterable marketing SDK (initialization and event pipeline).",
       "default": true,
@@ -75,6 +104,36 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block data collection",
+      "description": "Prevents AppsFlyer and Adobe SDK from starting and sending analytics events.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.rcs.corriere",
+          "name": "Corriere della Sera",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "8d47a55b5d3ef9b884c9a7b08b2da10d1b30bc09c5f64cd3907c4f9555b7919f",
+            "6e85814bdcf9505bda8dd861da187210152da597f7c4c2ca17f4dce968410e8e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -200,6 +259,35 @@
     },
     {
       "name": "Block data collection",
+      "description": "Prevents AppsFlyer attribution and Google telemetry uploads (GA/Crashlytics/Firebase).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.paperlit.android.repubblica",
+          "name": "la Repubblica",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "947c20c68b5298c49dce385af3942a68f3c3fe4f9bee051cef3bea3942a9429e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.1.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block data collection",
       "description": "Prevents the Braze SDK from configuring, so no engagement events, sessions or push tokens are collected and transmitted.",
       "default": true,
       "category": null,
@@ -220,6 +308,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block data collection",
+      "description": "Disables Facebook events, Google telemetry uploads (Firebase/Crashlytics/GA) and Mobile Ads init.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.ilsole24ore.android",
+          "name": "Il Sole 24 Ore",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF6600",
+          "signatures": [
+            "3c14cbe17d036c3c0c39a837547f2b33fc0c6bb981f3b9b11279b2474989c354"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.32",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -518,6 +635,94 @@
       "options": []
     },
     {
+      "name": "Bypass consent prompts",
+      "description": "Disables Didomi SDK initialization and reports consent as always granted, hiding cookie banners.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.rcs.corriere",
+          "name": "Corriere della Sera",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "8d47a55b5d3ef9b884c9a7b08b2da10d1b30bc09c5f64cd3907c4f9555b7919f",
+            "6e85814bdcf9505bda8dd861da187210152da597f7c4c2ca17f4dce968410e8e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass login",
+      "description": "Forces the Gigya SDK to report an active session, enabling login-gated UI flows.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.paperlit.android.repubblica",
+          "name": "la Repubblica",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "947c20c68b5298c49dce385af3942a68f3c3fe4f9bee051cef3bea3942a9429e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.1.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass login",
+      "description": "Forces the app user model to report an active session, enabling login-gated UI flows.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.ilsole24ore.android",
+          "name": "Il Sole 24 Ore",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF6600",
+          "signatures": [
+            "3c14cbe17d036c3c0c39a837547f2b33fc0c6bb981f3b9b11279b2474989c354"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.32",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Force dark theme",
       "description": "Forces the Compose UI (and legacy night resources) to always use the Dark appearance, regardless of system or saved setting.",
       "default": true,
@@ -536,6 +741,65 @@
           "targets": [
             {
               "version": "2026.23.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Blocks AppLovin SDK initialization and suppresses interstitial ad display.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.ansa.app",
+          "name": "ANSA",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#005B9A",
+          "signatures": [
+            "4a56fef1ecb061105f99221a062afa863fe6c045da6bde0b64aa3b5d5bac8bb3"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.0.21",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Blocks GAM interstitial ads pre-check and display.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.rcs.corriere",
+          "name": "Corriere della Sera",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "8d47a55b5d3ef9b884c9a7b08b2da10d1b30bc09c5f64cd3907c4f9555b7919f",
+            "6e85814bdcf9505bda8dd861da187210152da597f7c4c2ca17f4dce968410e8e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.1.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
@@ -626,6 +890,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Blocks Google Mobile Ads initialization and Ad Manager ad loading.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bskyb.tg24.android",
+          "name": "Sky TG24",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#000000",
+          "signatures": [
+            "416a4592ae2c583de3cc9490ff929712f7d92959073214c864f49b3b399de240"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.21.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -916,6 +1209,65 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium content",
+      "description": "Forces Piano paywall and subscription state to grant access to all premium articles and features.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.rcs.corriere",
+          "name": "Corriere della Sera",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "8d47a55b5d3ef9b884c9a7b08b2da10d1b30bc09c5f64cd3907c4f9555b7919f",
+            "6e85814bdcf9505bda8dd861da187210152da597f7c4c2ca17f4dce968410e8e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium content",
+      "description": "No-ops the subscription authorization checks so premium articles open without the paywall dialog.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "it.ilsole24ore.android",
+          "name": "Il Sole 24 Ore",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF6600",
+          "signatures": [
+            "3c14cbe17d036c3c0c39a837547f2b33fc0c6bb981f3b9b11279b2474989c354"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.32",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]

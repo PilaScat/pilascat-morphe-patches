@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.2** (`dev`) · **31 patches** across **10 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.3** (`dev`) · **43 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -17,6 +17,16 @@
 
 ---
 
+## ANSA (it.ansa.app)
+
+**Supported versions:** `1.0.21`
+
+| Patch | Details |
+|---|---|
+| **Remove ads** | Blocks AppLovin SDK initialization and suppresses interstitial ad display. |
+
+---
+
 ## Bloomberg (com.bloomberg.android.plus)
 
 **Supported versions:** `6.73.0.5765603.63ad99ac1`
@@ -24,6 +34,19 @@
 | Patch | Details |
 |---|---|
 | **Block data collection** | Blocks AppsFlyer attribution tracking and the Iterable marketing SDK (initialization and event pipeline). |
+
+---
+
+## Corriere della Sera (it.rcs.corriere)
+
+**Supported versions:** `8.1.0`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Prevents AppsFlyer and Adobe SDK from starting and sending analytics events. |
+| **Bypass consent prompts** | Disables Didomi SDK initialization and reports consent as always granted, hiding cookie banners. |
+| **Remove ads** | Blocks GAM interstitial ads pre-check and display. |
+| **Unlock premium content** | Forces Piano paywall and subscription state to grant access to all premium articles and features. |
 
 ---
 
@@ -38,6 +61,29 @@
 
 ---
 
+## Il Sole 24 Ore (it.ilsole24ore.android)
+
+**Supported versions:** `4.0.32`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Disables Facebook events, Google telemetry uploads (Firebase/Crashlytics/GA) and Mobile Ads init. |
+| **Bypass login** | Forces the app user model to report an active session, enabling login-gated UI flows. |
+| **Unlock premium content** | No-ops the subscription authorization checks so premium articles open without the paywall dialog. |
+
+---
+
+## la Repubblica (com.paperlit.android.repubblica)
+
+**Supported versions:** `10.1.9`
+
+| Patch | Details |
+|---|---|
+| **Block data collection** | Prevents AppsFlyer attribution and Google telemetry uploads (GA/Crashlytics/Firebase). |
+| **Bypass login** | Forces the Gigya SDK to report an active session, enabling login-gated UI flows. |
+
+---
+
 ## Reuters (com.thomsonreuters.reuters)
 
 **Supported versions:** `8.2.1`
@@ -47,6 +93,17 @@
 | **Block data collection** | Prevents the Braze SDK from configuring, so no engagement events, sessions or push tokens are collected and transmitted. |
 | **Bypass consent manager** | Blocks every OneTrust UI surface (auto banner, banner UI, purpose list and preference center), so no consent screen is shown. |
 | **Unlock premium** | Forces the Sophi Paywall engine to always answer 'no wall' (WallVisibility.NEVER), unlocking paywalled and registration-gated articles. |
+
+---
+
+## Sky TG24 (com.bskyb.tg24.android)
+
+**Supported versions:** `6.21.0`
+
+| Patch | Details |
+|---|---|
+| **Block consent prompts** | Prevents the Sourcepoint consent SDK from loading privacy messages. |
+| **Remove ads** | Blocks Google Mobile Ads initialization and Ad Manager ad loading. |
 
 ---
 

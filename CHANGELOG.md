@@ -1,3 +1,9 @@
+## [1.6.0-dev.5](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.4...v1.6.0-dev.5) (2027-01-02)
+
+### ✨ New Features
+
+* add Hide upsell pop-ups to NYT and Hide prediction markets to WSJ ([ba978ed](https://github.com/PilaScat/pilascat-morphe-patches/commit/ba978eddae38b02fdbb63c8b0b3ac9bb7479608b))
+
 ## [1.6.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2027-01-02)
 
 ### ✨ New Features

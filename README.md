@@ -69,7 +69,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.6.0-dev.4](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.6.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**46 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.6.0-dev.5](https://github.com/PilaScat/pilascat-morphe-patches/releases/tag/v1.6.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**48 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -83,8 +83,8 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | 8 | [**Reuters**](PATCHES.md#reuters-comthomsonreutersreuters) | 3 | `8.2.1` | [`com.thomsonreuters.reuters`](https://play.google.com/store/apps/details?id=com.thomsonreuters.reuters) |
 | 9 | [**Sky TG24**](PATCHES.md#sky-tg24-combskybtg24android) | 3 | `6.21.0` | [`com.bskyb.tg24.android`](https://play.google.com/store/apps/details?id=com.bskyb.tg24.android) |
 | 10 | [**The Guardian**](PATCHES.md#the-guardian-comguardian) | 4 | `6.174.121373` | [`com.guardian`](https://play.google.com/store/apps/details?id=com.guardian) |
-| 11 | [**The New York Times**](PATCHES.md#the-new-york-times-comnytimesandroid) | 5 | `12.5.0` | [`com.nytimes.android`](https://play.google.com/store/apps/details?id=com.nytimes.android) |
-| 12 | [**The Wall Street Journal**](PATCHES.md#the-wall-street-journal-wsjreader_sp) | 4 | `15.15.0.46456` | [`wsj.reader_sp`](https://play.google.com/store/apps/details?id=wsj.reader_sp) |
+| 11 | [**The New York Times**](PATCHES.md#the-new-york-times-comnytimesandroid) | 6 | `12.5.0` | [`com.nytimes.android`](https://play.google.com/store/apps/details?id=com.nytimes.android) |
+| 12 | [**The Wall Street Journal**](PATCHES.md#the-wall-street-journal-wsjreader_sp) | 5 | `15.15.0.46456` | [`wsj.reader_sp`](https://play.google.com/store/apps/details?id=wsj.reader_sp) |
 | 13 | [**The Washington Post**](PATCHES.md#the-washington-post-comwashingtonpostandroid) | 2 | `7.23.1` | [`com.washingtonpost.android`](https://play.google.com/store/apps/details?id=com.washingtonpost.android) |
 | 14 | [**WetterOnline**](PATCHES.md#wetteronline-dewetteronlinewetterapp) | 5 | `2026.23.1` | [`de.wetteronline.wetterapp`](https://play.google.com/store/apps/details?id=de.wetteronline.wetterapp) |
 | 15 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.48.1-prod.01`, `12.43.0-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |

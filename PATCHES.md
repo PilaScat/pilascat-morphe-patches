@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0-dev.4** (`dev`) · **46 patches** across **15 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.5** (`dev`) · **48 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -131,6 +131,7 @@
 |---|---|
 | **Block data collection** | No-ops AppsFlyer and comScore tracking (events, sessions, locations, lifecycle) and disables Firebase auto-initialization, so no analytics data leaves the device. |
 | **Bypass consent manager** | Neutralizes the Purr consent SDK: directive lookups return null and the consent UI never offers to show, so no cookie/privacy popup or blocking message appears. |
+| **Hide upsell pop-ups** | Stops the full-screen subscription takeover and the promo banner at the top of the app, and removes the offer link next to the free trial's day-count bar. |
 | **Remove ads** | Empties every ad placement flow so no ad is ever requested or rendered, and disables the Google Mobile Ads auto-init provider. |
 | **Skip onboarding &amp; offers** | Immediately finishes the launch onboarding flow and the free-month offer interstitial instead of showing them. |
 | **Unlock premium** | Forces every local entitlement check to succeed, unlocking the full paywall, metered articles and subscriber-only features. |
@@ -145,6 +146,7 @@
 |---|---|
 | **Block data collection** | No-ops AppsFlyer attribution, Adobe Experience Cloud tracking and Firebase auto-initialization, so no analytics data leaves the device. |
 | **Bypass consent manager** | Neutralizes the Sourcepoint CMP: consent overlays are never shown, the campaign message is never loaded and the hidden consent WebView is not preloaded. |
+| **Hide prediction markets** | Forces the Polymarket top-stories feature flag to false, removing prediction-market cards from the WSJ story feed. |
 | **Remove ads** | Disables Google Mobile Ads initialization and the Amazon AAX bidder bootstrap, so no ad is ever requested or rendered. |
 | **Unlock premium** | Forces every local entitlement and access check to succeed and the server paywall verdict to 'granted', unlocking the full paywall and subscriber-only articles. |
 

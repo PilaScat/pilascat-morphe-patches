@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0-dev.4",
+  "version": "1.6.0-dev.5",
   "patches": [
     {
       "name": "App lock",
@@ -831,6 +831,64 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide prediction markets",
+      "description": "Forces the Polymarket top-stories feature flag to false, removing prediction-market cards from the WSJ story feed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "wsj.reader_sp",
+          "name": "The Wall Street Journal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#005387",
+          "signatures": [
+            "23bb0cd3b5fbc3fdd4f869b2c423ef79ea25ff7c54b06ea29ccd49472f66451f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "15.15.0.46456",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide upsell pop-ups",
+      "description": "Stops the full-screen subscription takeover and the promo banner at the top of the app, and removes the offer link next to the free trial's day-count bar.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nytimes.android",
+          "name": "The New York Times",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#121212",
+          "signatures": [
+            "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

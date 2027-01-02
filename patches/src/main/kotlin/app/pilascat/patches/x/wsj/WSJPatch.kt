@@ -259,6 +259,64 @@ val wsjBlockTrackingPatch = patch(
     }
 }
 
+// Polymarket prediction-market story cards: the flag exists in two layers.
+// 1. The data-class getter StoryCardsFeatureFlags.isPolymarketTopStoriesEnabled()Z.
+internal object PolymarketFlagFingerprint : Fingerprint(
+    name = "isPolymarketTopStoriesEnabled",
+    returnType = "Z",
+    parameters = emptyList(),
+    custom = { _, classDef ->
+        classDef.type.startsWith("Lcom/dowjones/storycard/")
+    }
+)
+
+// 2. The reactive layer: DJStoryCardFlagsMediator exposes the same flag as
+// a StateFlow<Boolean> property (getter returns ()Lkotlinx/coroutines/flow/StateFlow;).
+// The value is seeded once in <init>; we replace the getter body with a
+// fresh StateFlow seeded with false so every collector sees "off".
+internal object PolymarketFlagFlowFingerprint : Fingerprint(
+    name = "isPolymarketTopStoriesEnabled",
+    returnType = "Lkotlinx/coroutines/flow/StateFlow;",
+    parameters = emptyList(),
+    custom = { _, classDef ->
+        classDef.type.startsWith("Lcom/dowjones/storycardadapter/")
+    }
+)
+
+@Suppress("unused")
+val wsjHidePredictionMarketsPatch = patch(
+    name = "Hide prediction markets",
+    description = "Forces the Polymarket top-stories feature flag to false, " +
+        "removing prediction-market cards from the WSJ story feed.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_WSJ)
+
+    execute {
+        // Data-class getter: plain false.
+        PolymarketFlagFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+
+        // StateFlow getter: a fresh MutableStateFlow seeded with false.
+        PolymarketFlagFlowFingerprint.method.addInstructions(
+            0,
+            """
+                sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                invoke-static {v0}, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
+                move-result-object v0
+                invoke-static {v0}, Lkotlinx/coroutines/flow/FlowKt;->asStateFlow(Lkotlinx/coroutines/flow/MutableStateFlow;)Lkotlinx/coroutines/flow/StateFlow;
+                move-result-object v0
+                return-object v0
+            """
+        )
+    }
+}
+
 @Suppress("unused")
 val wsjBypassConsentPatch = patch(
     name = "Bypass consent manager",

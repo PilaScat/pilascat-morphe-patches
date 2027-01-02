@@ -1,10 +1,19 @@
 package app.pilascat.patches.x.nyt
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.pilascat.patches.shared.Constants.COMPATIBILITY_NYT
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 // Ad placement loaders: every ad surface resolves through these Flow builders.
 internal object AdsNetworkRequestFingerprint : Fingerprint(
@@ -384,6 +393,96 @@ val nytBypassConsentPatch = patch(
                 return v0
             """
         )
+    }
+}
+
+// On-site messaging (OMA) upsell units. The provider builds the server unit
+// list and gates each unit behind a boolean flag checked right after a
+// SGET_OBJECT of the unit field; forcing the checked register to 0 turns the
+// full-screen takeover and top-of-app banner off.
+private const val MOBILE_UNIT = "Lcom/nytimes/onsitemessaging/core/MobileUnit;"
+private val UPSELL_UNITS = listOf("MOBILE_NEWS_FSTO", "MOBILE_NEWS_TOP_APP")
+
+private fun unitIndex(instructions: List<Instruction>, unit: String) =
+    instructions.indexOfFirst {
+        it.opcode == Opcode.SGET_OBJECT &&
+            ((it as ReferenceInstruction).reference as FieldReference).let { field ->
+                field.definingClass == MOBILE_UNIT && field.name == unit
+            }
+    }
+
+// 11.98.0: OMAFormalMessageProvider's companion builds the list from the two
+// flags it is passed.
+internal object OmaUnitListLegacyFingerprint : Fingerprint(
+    definingClass = "Lcom/nytimes/onsitemessaging/core/OMAFormalMessageProvider\$a;",
+    returnType = "Ljava/util/List;",
+    parameters = listOf("Lcom/nytimes/onsitemessaging/core/MigrationPhase;", "Z", "Z")
+)
+
+// 11.99.0+: the list is built inline in the (renamed) provider.
+internal object OmaUnitListFingerprint : Fingerprint(
+    custom = { method, classDef ->
+        classDef.type.startsWith("Lcom/nytimes/onsitemessaging/core/") &&
+            classDef.type != MOBILE_UNIT &&
+            method.implementation?.instructions?.toList()?.let { instructions ->
+                UPSELL_UNITS.all { unit ->
+                    val index = unitIndex(instructions, unit)
+                    index > 0 && instructions[index - 1].opcode == Opcode.IF_EQZ
+                }
+            } == true
+    }
+)
+
+// 12.4.0+: the free-trial day-count bar. Its optional offer link is the last
+// argument of the banner content builder; nulling it keeps only the count.
+internal object FreeTrialBannerFingerprint : Fingerprint(
+    strings = listOf("free-month-banner"),
+    custom = { _, classDef ->
+        classDef.type.startsWith("Lcom/nytimes/android/features/abovenavbanner/freemonth/")
+    }
+)
+
+private fun Instruction.buildsBannerContent() = opcode == Opcode.INVOKE_DIRECT_RANGE &&
+    ((this as ReferenceInstruction).reference as MethodReference).parameterTypes.map { it.toString() }
+        .let { it.size == 6 && it.first() == "Ljava/util/List;" && it.last() == "I" }
+
+@Suppress("unused")
+val nytHideUpsellPopupsPatch = patch(
+    name = "Hide upsell pop-ups",
+    description = "Stops the full-screen subscription takeover and the promo " +
+        "banner at the top of the app, and removes the offer link next to the " +
+        "free trial's day-count bar.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_NYT)
+
+    execute {
+        // 11.98.0: .locals 0, so p2/p3 are v2/v3.
+        OmaUnitListLegacyFingerprint.methodOrNull?.addInstructions(
+            0,
+            """
+                const/4 p2, 0x0
+                const/4 p3, 0x0
+            """
+        ) ?: OmaUnitListFingerprint.method.apply {
+            val instructions = implementation!!.instructions.toList()
+            // Insert from the last check back so earlier indexes stay valid.
+            UPSELL_UNITS.map { unit -> unitIndex(instructions, unit) - 1 }
+                .sortedDescending()
+                .forEach { check ->
+                    if (check < 0) throw PatchException("Upsell unit check not found")
+                    val register = (instructions[check] as OneRegisterInstruction).registerA
+                    addInstruction(check, "const/16 v$register, 0x0")
+                }
+        }
+
+        FreeTrialBannerFingerprint.methodOrNull?.apply {
+            val index = implementation!!.instructions.indexOfFirst { it.buildsBannerContent() }
+            if (index < 0) throw PatchException("Free trial banner content not found")
+            // New object first, then text, then the link.
+            val link = (implementation!!.instructions.elementAt(index) as RegisterRangeInstruction).startRegister + 2
+            addInstruction(index, "const/16 v$link, 0x0")
+        }
     }
 }
 

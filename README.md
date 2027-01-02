@@ -36,6 +36,21 @@ Morphe patches by PilaScat.
 | Bloomberg | **Block data collection** | Blocks AppsFlyer attribution tracking and the Iterable marketing SDK (initialization and event pipeline). | [Morphe](https://morphe.software) |
 | Financial Times | **Block data collection** | Neutralizes the AppsFlyer SDK (start and event tracking), so no analytics data leaves the device. | [Morphe](https://morphe.software) |
 | Financial Times | **Skip login** | Reports the user as already logged in so the login screen is skipped. Disabled by default. | [Morphe](https://morphe.software) |
+| Corriere della Sera | **Unlock premium content** | Forces the Piano paywall and subscription state to grant access to all premium articles and features. | [Morphe](https://morphe.software) |
+| Corriere della Sera | **Bypass consent prompts** | Disables the Didomi SDK initialization and reports consent as always granted, hiding cookie banners. | [Morphe](https://morphe.software) |
+| Corriere della Sera | **Remove ads** | Blocks the GAM interstitial ad pre-check and display, so no interstitial ad is shown. | [Morphe](https://morphe.software) |
+| Corriere della Sera | **Block data collection** | Prevents the AppsFlyer and Adobe SDK from starting and sending analytics events. | [Morphe](https://morphe.software) |
+| Repubblica | **Bypass login** | Forces the Gigya SDK to report an active session, enabling login-gated UI flows. | [Morphe](https://morphe.software) |
+| Repubblica | **Block data collection** | Prevents AppsFlyer attribution and Google telemetry uploads (GA/Crashlytics/Firebase). | [Morphe](https://morphe.software) |
+| Sole 24 Ore | **Unlock premium content** | No-ops the subscription authorization checks so premium articles open without the paywall dialog. | [Morphe](https://morphe.software) |
+| Sole 24 Ore | **Bypass login** | Forces the app user model to report an active session, enabling login-gated UI flows. | [Morphe](https://morphe.software) |
+| Sole 24 Ore | **Block data collection** | Disables Facebook events, Google telemetry uploads (Firebase/Crashlytics/GA) and Mobile Ads init. | [Morphe](https://morphe.software) |
+| ANSA | **Bypass consent manager** | Never shows the iubenda CMP popup and forces its consent queries to report full consent. SDK setup is left intact to avoid null-holder crashes. | [Morphe](https://morphe.software) |
+| ANSA | **Remove ads** | Blocks the AppLovin SDK initialization and suppresses interstitial ad display. | [Morphe](https://morphe.software) |
+| ANSA | **Block data collection** | No-ops the Google telemetry upload job (Firebase Analytics and Crashlytics event batches). FCM push delivery is untouched. | [Morphe](https://morphe.software) |
+| Sky TG24 | **Block consent prompts** | Prevents the Sourcepoint consent SDK from loading privacy messages. | [Morphe](https://morphe.software) |
+| Sky TG24 | **Remove ads** | Blocks Google Mobile Ads initialization and Ad Manager ad loading. | [Morphe](https://morphe.software) |
+| Sky TG24 | **Block data collection** | No-ops the Google telemetry upload job (Firebase Analytics and Crashlytics event batches). FCM push delivery is untouched. | [Morphe](https://morphe.software) |
 | X | **App lock** | Asks for the fingerprint, face or screen lock when the app opens and when it returns after the delay chosen in the patch options. The preview in recent apps stays blank. | [Piko](https://github.com/crimera/piko) |
 
 Each patch is its own switch: include it when patching to turn it on, leave it out to keep the app
